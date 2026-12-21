@@ -2,15 +2,14 @@
  * room.js
  * The interactive room at the top of the home page.
  *
+ * The interactive room at the top of the About page.
+ *
  * What you can click:
- *   - Bookshelf   -> scrolls down to the Projects section
- *   - Name sign   -> opens the About page
- *   - Computer    -> scrolls down to the Experience section
  *   - Radio       -> plays / pauses a soft lo-fi loop
  *   - Mango       -> she flaps and says "squawk!"
  *
  * How it works:
- *   The whole room is drawn on one <canvas> (#roomCv) inside #home.
+ *   The whole room is drawn on one <canvas> (#roomCv) inside #room.
  *   Everything is drawn in a fixed 1000 x 625 "room space" and then scaled
  *   to fit the screen, so all the x/y numbers below are in that room space.
  *   The floor is at y = 470.
@@ -20,7 +19,7 @@
   "use strict";
 
   const canvas = document.getElementById("roomCv");
-  const container = document.getElementById("home");
+  const container = document.getElementById("room");
   if (!canvas || !container) return;
 
 
@@ -53,9 +52,6 @@
   const CLICK_AREAS = [
     { id: "mango",  x: 490, y: 362, w: 66,  h: 72,  label: "Mango" },
     { id: "radio",  x: 318, y: 266, w: 100, h: 94,  label: "Radio" },
-    { id: "shelf",  x: 40,  y: 76,  w: 230, h: 394, label: "Bookshelf · All Projects" },
-    { id: "about",  x: 672, y: 90,  w: 290, h: 90,  label: "About Me" },
-    { id: "experience", x: 748, y: 244, w: 116, h: 90, label: "Computer · Experience" },
   ];
 
 
@@ -210,23 +206,10 @@
     return [event.clientX - rect.left, event.clientY - rect.top];
   }
 
-  function scrollToSection(sectionId) {
-    document.getElementById(sectionId).scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
-  }
-
-  function scrollToProjects() {
-    // Show all projects (filter and setF come from app.js).
-    if (typeof filter !== "undefined" && filter !== "All" && typeof setF === "function") setF("All");
-    scrollToSection("projects");
-  }
-
   function handleClick(area) {
     if (!area) return;
 
     switch (area.id) {
-      case "shelf":  scrollToProjects(); break;
-      case "about":  location.hash = "about"; break;
-      case "experience": scrollToSection("experience"); break;
       case "radio":  musicPlaying ? stopMusic() : startMusic(); break;
       case "mango":  squawkTimer = 2.4; break;
     }
@@ -246,11 +229,11 @@
     handleClick(hovered);
   });
 
-  // Keyboard users: Enter or Space on the room goes to Projects.
+  // Keyboard users: Enter or Space on the room plays / pauses the radio.
   canvas.addEventListener("keydown", function (event) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      scrollToProjects();
+      musicPlaying ? stopMusic() : startMusic();
     }
   });
 
