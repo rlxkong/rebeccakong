@@ -143,6 +143,18 @@ body.sub #scratch{display:none}
 @media(max-width:1020px){.spaper{grid-template-columns:1fr 1fr;padding:46px 40px}.scol:nth-child(3){grid-column:1/-1;flex-direction:row;align-items:flex-start}.scol:nth-child(3)>*{flex:1}}
 @media(max-width:700px){#scratch{padding-bottom:64px}.spaper{grid-template-columns:1fr;padding:36px 26px 40px;gap:42px;font-size:24px}.scol,.scol:nth-child(3){flex-direction:column;gap:42px;align-items:stretch}.scol:nth-child(2){padding-top:0}}
 
+/* looping roll of candids */
+.spage{display:block;width:100%;height:auto;box-shadow:0 10px 30px rgba(47,4,63,.13)}
+.roll{position:relative;margin-top:72px;background:var(--aub);overflow:hidden}
+.reel{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='10'%3E%3Crect x='6' width='14' height='10' rx='2.5' fill='%23fff'/%3E%3C/svg%3E");display:flex;width:max-content;animation:roll 70s linear infinite}
+.rset{display:flex;flex:none;gap:10px;padding:32px 10px 32px 0;background:var(--hole) 0 11px/26px 10px repeat-x,var(--hole) 0 calc(100% - 11px)/26px 10px repeat-x}
+.rset img{display:block;height:260px;width:auto;border-radius:3px}
+.roll:hover .reel,.roll.still .reel{animation-play-state:paused}
+.roll .gplay{right:18px;bottom:44px;width:34px;height:34px}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.roll{overflow-x:auto}}
+@media(max-width:700px){.roll{margin-top:48px}.rset img{height:190px}.reel{animation-duration:52s}}
+
 /* projects: taped photos */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
 .filters:empty{display:none}
@@ -228,19 +240,11 @@ body:not(.sub) #projs .proj:nth-child(n+5){display:none}
 @media(max-width:700px){.post{grid-template-columns:1fr;gap:26px}.post:nth-of-type(even) .ptxt{order:0}}
 
 /* contact */
-/* unfinished sections: only in the local preview */
-html:not(.local) .draft{display:none}
-html:not(.local) .draft:first-child+.hob{border-top:0}
-html.local .draft h3::after{content:"draft, only you can see this";margin-left:14px;font:600 20px/1 var(--hand);color:var(--rasp)}
-/* then and now */
-.tn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:34px;align-items:center;max-width:760px}
-.tn figure{margin:0}
-.tn .cv{aspect-ratio:4/5;margin:0}
-.tn figure:last-child .cv{transform:rotate(1.4deg)}
-.tn figcaption{font:600 22px/1.2 var(--hand);color:var(--vio);text-align:center;margin-top:18px}
-.tnarrow{font:600 54px/1 var(--hand);color:var(--rasp)}
-@media(max-width:700px){.tn{gap:12px}.tnarrow{font-size:34px}.tn figcaption{font-size:18px}}
-
+/* the note at the top of About, with two photo frames beside it */
+.aboutrow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.aboutrow .cv{aspect-ratio:4/5;margin:0}
+.aboutrow .cv:last-child{transform:rotate(1.8deg)}
+@media(max-width:1020px){.aboutrow{grid-template-columns:1fr 1fr;gap:34px 24px}.aboutrow .about{grid-column:1/-1}}
 .cwrap{margin-top:80px;padding-top:64px;border-top:1px solid var(--line)}
 .cform{max-width:600px}
 .cform textarea{min-height:140px}

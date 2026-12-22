@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=510d30c1">
-<script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.documentElement.classList.add("local")</script>
+<link rel="stylesheet" href="styles.css?v=60676f27">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -76,8 +75,10 @@
  <p class="seeall"><a class="more" href="#projects">All projects →</a></p>
  <div class="addrow"><button class="btn p" onclick="editProj()">+ Add project</button></div></div></section>
 
-<!-- ===== SCRATCH PAPER ===== Home page only. Change any of the words here; add class="done" to tick off a to-do. -->
-<div id="scratch"><div class="wrap"><h2 class="sec">Scratch paper</h2>
+<!-- ===== BEHIND THE SCENES ===== Home page only: a sheet of scratch paper, then a looping roll of candids.
+     To use your own drawing, scan it, put it in assets/, and replace everything from <div class="spaper"> to its
+     closing </div> with: <img class="spage" src="assets/scratch-paper.jpg" alt="My scratch paper"> -->
+<div id="scratch"><div class="wrap"><h2 class="sec">Behind the scenes</h2>
  <div class="spaper">
   <div class="scol">
    <div><h3>to build</h3><ul class="todo">
@@ -103,7 +104,21 @@
    <figure class="r"><div class="cv"><img src="assets/about/photography/fish-film.jpg" alt="Orange koi crowded together in the water" loading="lazy"></div><figcaption>rush hour. <a href="#photography">more photos →</a></figcaption></figure>
   </div>
  </div>
-</div></div>
+</div>
+ <!-- The roll: to add a candid, put it in assets/roll/ and copy one <img> line. It loops by itself. -->
+ <div class="roll" id="roll" role="group" aria-label="Candid photos"><div class="reel"><div class="rset">
+  <img src="assets/roll/team.jpg" width="650" height="520" alt="The tennis team taking a selfie with the indoor championship trophy" loading="lazy">
+  <img src="assets/roll/auv-dock.jpg" width="924" height="520" alt="The AUV team lowering the robot into the water from a dock" loading="lazy">
+  <img src="assets/roll/breadboard.jpg" width="390" height="520" alt="A keypad wired up on two breadboards" loading="lazy">
+  <img src="assets/roll/drinks.jpg" width="693" height="520" alt="Four HEYTEA drinks in a row" loading="lazy">
+  <img src="assets/roll/you-win.jpg" width="693" height="520" alt="The maze game showing YOU WIN on an old monitor" loading="lazy">
+  <img src="assets/roll/backhand.jpg" width="780" height="520" alt="Rebecca hitting a backhand" loading="lazy">
+  <img src="assets/roll/hammer.jpg" width="390" height="520" alt="Holding up the finished hammer" loading="lazy">
+  <img src="assets/roll/pastries.jpg" width="693" height="520" alt="A tray of assorted pastries" loading="lazy">
+  <img src="assets/roll/lectern.jpg" width="396" height="520" alt="Holding the folding lectern open in a garden" loading="lazy">
+  <img src="assets/roll/auv-lab.jpg" width="390" height="520" alt="The AUV frame sitting on the lab floor" loading="lazy">
+ </div></div><button class="gplay" type="button"></button></div>
+</div>
 
 <section id="about">
  <div class="room" id="room">
@@ -112,24 +127,15 @@
    <div class="seg" id="tod" role="group" aria-label="Lights"><button data-m="now" class="on">Auto</button><button data-m="day">Day</button><button data-m="dusk">Sunset</button><button data-m="night">Night</button></div>
   </div>
  </div>
- <div class="wrap"><h2 class="sec">About me</h2><!-- The handwritten note. To bring it back, write its text in app.js ("about:") and delete the word hidden. --><div class="about" hidden><p id="aboutTxt"></p></div>
+ <div class="wrap"><h2 class="sec">About me</h2>
+ <!-- The note's words are in app.js ("about:"). To fill a frame, swap the words inside <div class="cv"> for
+      <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
+ <div class="aboutrow"><div class="about"><p id="aboutTxt"></p></div><div class="cv">photo 1</div><div class="cv">photo 2</div></div>
  <!-- Hobbies, blog style: each <div class="post"> is some words plus one picture, and the
       sides swap by themselves. Copy a whole post to add another. To add a photo, put it in
       assets/about/ and replace the words inside <div class="cv">...</div> with
       <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
- <!-- "draft" sections show only in your local preview, never on the live site.
-      When one is filled in, delete the word draft from its class and it goes live. -->
  <div class="hobs">
-  <!-- THEN AND NOW: put the childhood photo in assets/about/ and swap the words "Add a childhood photo" for
-       <img src="assets/about/then.jpg" alt="what it shows">. Then change the captions. -->
-  <div class="hob draft" id="thennow">
-   <h3>Then and now</h3>
-   <div class="tn">
-    <figure><div class="cv">Add a childhood photo</div><figcaption>then: your caption here</figcaption></figure>
-    <span class="tnarrow" aria-hidden="true">→</span>
-    <figure><div class="cv"><img src="assets/about/headshot.jpg" alt="Rebecca today" loading="lazy"></div><figcaption>now: your caption here</figcaption></figure>
-   </div>
-  </div>
   <div class="hob" id="tennis">
    <h3>Tennis</h3>
    <div class="post">
@@ -217,6 +223,17 @@
 
 <script src="app.js?v=27e78c36"></script>
 <script src="room.js?v=a04f26aa"></script>
+<script>
+// Candid roll: a second copy of the photos follows the first, so the loop has no visible seam.
+(function(){
+ const r=document.getElementById("roll"),a=r.querySelector(".rset"),b=a.cloneNode(true),p=r.querySelector("button");
+ let play=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ b.setAttribute("aria-hidden","true");b.querySelectorAll("img").forEach(i=>i.alt="");a.after(b);
+ const set=()=>{r.classList.toggle("still",!play);p.setAttribute("aria-label",play?"Pause the photos":"Play the photos");
+  p.innerHTML=`<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="${play?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M4 2l10 6-10 6z"}"/></svg>`};
+ p.onclick=()=>{play=!play;set()};set();
+})();
+</script>
 <script>
 // Torn-paper edges for the collage cut-outs, plus header background on scroll.
 (function(){
