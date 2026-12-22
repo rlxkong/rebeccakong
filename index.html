@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=d3a30c97">
+<link rel="stylesheet" href="styles.css?v=cb897921">
+<script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.documentElement.classList.add("local")</script>
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -101,12 +102,24 @@
    <div class="seg" id="tod" role="group" aria-label="Lights"><button data-m="now" class="on">Auto</button><button data-m="day">Day</button><button data-m="dusk">Sunset</button><button data-m="night">Night</button></div>
   </div>
  </div>
- <div class="wrap"><h2 class="sec">About me</h2><div class="about"><p id="aboutTxt"></p></div>
+ <div class="wrap"><h2 class="sec">About me</h2><!-- The handwritten note. To bring it back, write its text in app.js ("about:") and delete the word hidden. --><div class="about" hidden><p id="aboutTxt"></p></div>
  <!-- Hobbies, blog style: each <div class="post"> is some words plus one picture, and the
       sides swap by themselves. Copy a whole post to add another. To add a photo, put it in
       assets/about/ and replace the words inside <div class="cv">...</div> with
       <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
+ <!-- "draft" sections show only in your local preview, never on the live site.
+      When one is filled in, delete the word draft from its class and it goes live. -->
  <div class="hobs">
+  <!-- THEN AND NOW: put the childhood photo in assets/about/ and swap the words "Add a childhood photo" for
+       <img src="assets/about/then.jpg" alt="what it shows">. Then change the captions. -->
+  <div class="hob draft" id="thennow">
+   <h3>Then and now</h3>
+   <div class="tn">
+    <figure><div class="cv">Add a childhood photo</div><figcaption>then: your caption here</figcaption></figure>
+    <span class="tnarrow" aria-hidden="true">→</span>
+    <figure><div class="cv"><img src="assets/about/headshot.jpg" alt="Rebecca today" loading="lazy"></div><figcaption>now: your caption here</figcaption></figure>
+   </div>
+  </div>
   <div class="hob" id="tennis">
    <h3>Tennis</h3>
    <div class="post">
@@ -177,6 +190,27 @@
     <figure class="duo"><div class="cv tall"><img src="assets/about/food/japanese.jpg" alt="A seafood rice bowl, seaweed, soup and a plate of noodles" loading="lazy"></div><div class="cv tall"><img src="assets/about/food/lobster.jpg" alt="A lobster roll with fries" loading="lazy"></div></figure>
    </div>
   </div>
+  <!-- FAVORITES SHELF: change the words inside each <span>. -->
+  <div class="hob draft" id="favorites">
+   <h3>Favorites shelf</h3>
+   <ul class="shelf">
+    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 34h18v86H22z" fill="#b2497f"/><path d="M42 22h20v98H42z" fill="#7b5994"/><path d="M64 40h16v80H64z" fill="#f2ac3f"/><path d="M84 41l15-4 19 80-15 3z" fill="#ffb9cf"/><path d="M26 46h10M46 36h12M46 42h12M68 52h8" stroke="#fff" stroke-width="3"/></svg><b>Book</b><span>your favorite book</span></li>
+    <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="70" r="46" fill="#2f043f"/><circle cx="70" cy="70" r="34" fill="none" stroke="#5c3a78" stroke-width="2"/><circle cx="70" cy="70" r="26" fill="none" stroke="#5c3a78" stroke-width="2"/><circle cx="70" cy="70" r="16" fill="#f2ac3f"/><circle cx="70" cy="70" r="3" fill="#fff"/><path d="M6 28h64v92H6z" fill="#b2497f"/><path d="M18 88c10-26 30-26 40 0" stroke="#ffd7e4" stroke-width="5" fill="none"/><circle cx="38" cy="54" r="9" fill="#ffd7e4"/></svg><b>Song</b><span>your favorite song</span></li>
+    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 112h96l-8 8H20z" fill="#7b5994"/><path d="M14 110c-4-24 18-50 46-50s50 26 46 50c-10 4-20-2-24-12-10-6-34-6-44 0-4 10-14 16-24 12z" fill="#e59a3a"/><path d="M42 64l-6 34M60 60v34M78 64l6 34M26 78l-6 24M94 78l6 24" stroke="#b86f1f" stroke-width="4" stroke-linecap="round"/></svg><b>Snack</b><span>your favorite snack</span></li>
+    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M54 44h13v76H54z" fill="#d9b48a"/><path d="M54 92h13v28H54z" fill="#b98f63"/><path d="M28 18h50v28H28z" fill="#8d8597"/><path d="M78 21h16v22H78z" fill="#f4eef6"/><path d="M18 22h10v20H18z" fill="#5f5769"/></svg><b>Tool</b><span>your favorite tool</span></li>
+    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 26h96v84H12z" fill="#2f043f"/><path d="M20 34h80v68H20z" fill="#ffd0b0"/><circle cx="74" cy="66" r="13" fill="#f2784b"/><path d="M20 74h80v28H20z" fill="#7b5994"/><path d="M40 102V58M40 58c-12-6-18 0-20 6M40 58c-4-12-14-12-18-8M40 58c10-8 18-2 20 4M40 58c4-10 12-10 16-6" stroke="#2f043f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 110l-6 10M90 110l6 10" stroke="#2f043f" stroke-width="5"/></svg><b>Place</b><span>your favorite place</span></li>
+   </ul>
+  </div>
+  <!-- RALLY WITH ME: the game itself is in rally.js. -->
+  <div class="hob" id="rally">
+   <h3>Rally with me</h3>
+   <p class="hobp">Keep the ball going as long as you can. I don’t miss, and it gets faster. Use your mouse, finger or the ← → keys.</p>
+   <div class="rally" id="rallyBox">
+    <div class="rscore"><span>Rally <b id="rallyNow">0</b></span><span>Your best <b id="rallyBest">0</b></span></div>
+    <div class="rcourt"><canvas id="rallyCv" width="600" height="440" tabindex="0" aria-label="Tennis game. Move your racket with the left and right arrow keys."></canvas>
+     <div class="rover"><p id="rallyMsg" role="status"></p><button class="btn p" id="rallyGo">Start rally</button></div></div>
+   </div>
+  </div>
  </div>
  <div class="cwrap"><h2 class="sec" id="cMe">Say hi <span class="n">I read everything</span></h2>
  <div class="cform"><label for="cEmail">Your email</label><input id="cEmail" type="email" placeholder="you@example.com"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="Hi Rebecca…"></textarea><div class="cact"><button class="btn p" onclick="sendMsg()">Send message →</button><span id="cStat"></span></div></div></div></div></section>
@@ -194,6 +228,7 @@
 
 <script src="app.js?v=27e78c36"></script>
 <script src="room.js?v=a04f26aa"></script>
+<script src="rally.js?v=177ce858"></script>
 <script>
 // Film strip: the arrows move it by most of a screen, and it can be dragged with a mouse.
 (function(){
