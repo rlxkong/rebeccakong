@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=0cbddc01">
+<link rel="stylesheet" href="styles.css?v=0240a659">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -24,11 +24,11 @@
        (transparent background) in assets/collage/ and set it as the img src.
        For a normal photo, use class "cut photo" and put the img inside .in instead.
        left/top/right/bottom = position, --w = width, --ar = width/height, --r = rotation. -->
-  <figure class="cut" style="left:40px;top:40px;--w:128px;--ar:.8;--r:-10deg"><div class="paper"></div><div class="in"><figcaption>racket + ball</figcaption></div><img src="" alt=""></figure>
+  <figure class="cut photo" style="left:40px;top:40px;--w:128px;--ar:.8;--r:-10deg"><div class="paper"></div><div class="in"><img style="object-position:56% 50%" src="assets/about/tennis/action-shot.jpg" alt="Rebecca hitting a backhand"></div></figure>
 
   <figure class="cut" style="left:268px;top:44px;--w:92px;--ar:1;--r:9deg"><div class="paper"></div><div class="in"><figcaption>from home</figcaption></div><img src="" alt=""></figure>
 
-  <figure class="cut" style="right:268px;top:26px;--w:96px;--ar:.82;--r:-8deg"><div class="paper"></div><div class="in"><figcaption>trophy</figcaption></div><img src="" alt=""></figure>
+  <figure class="cut photo" style="right:268px;top:26px;--w:96px;--ar:.82;--r:-8deg"><div class="paper"></div><div class="in"><img style="object-position:53% 50%" src="assets/about/tennis/ncaa-champs.jpg" alt="Rebecca and her doubles partner with their NCAA trophies"></div></figure>
 
   <figure class="cut photo" style="right:28px;top:68px;--w:204px;--ar:1.9;--r:7deg"><div class="paper"></div><div class="in"><img src="assets/collage/auv.jpg" alt="Autonomous underwater vehicle"></div></figure>
 
@@ -93,7 +93,15 @@
    <h3>Tennis</h3>
    <div class="post">
     <div class="ptxt"><h4>On the team</h4><p>I’m a team captain for CMS women’s tennis (NCAA Division III). I help run practices, mentor teammates and keep everyone talking to each other.</p></div>
-    <figure><div class="cv">match day</div></figure>
+    <figure><div class="cv"><img src="assets/about/tennis/team.jpg" alt="The team taking a selfie with the national championship trophy" loading="lazy"></div><figcaption>2026 ITA indoor national champions</figcaption></figure>
+   </div>
+   <div class="post">
+    <div class="ptxt"><h4>On the court</h4><p>All those practices are for moments like this.</p></div>
+    <figure><div class="cv"><img src="assets/about/tennis/action-shot.jpg" alt="Rebecca hitting a backhand" loading="lazy"></div></figure>
+   </div>
+   <div class="post">
+    <div class="ptxt"><h4>National champions</h4><p>My doubles partner and I won the 2026 NCAA Division III doubles title.</p></div>
+    <figure><div class="cv"><img src="assets/about/tennis/ncaa-champs.jpg" alt="Rebecca and her doubles partner holding their NCAA trophies" loading="lazy"></div></figure>
    </div>
    <div class="post">
     <div class="ptxt"><h4>Off the court</h4><p>I also helped build <a href="projects/pointview.html">PointView</a>, a tool that tracks the players and the ball in match video.</p></div>
@@ -102,26 +110,47 @@
   </div>
   <div class="hob" id="photography">
    <h3>Photography</h3>
-   <div class="post">
-    <div class="ptxt"><h4>Behind the camera</h4><p>A few of my favorite shots.</p></div>
-    <figure><div class="cv">photo 1</div></figure>
-   </div>
-   <div class="post">
-    <div class="ptxt"><h4>One more</h4><p>Another favorite.</p></div>
-    <figure><div class="cv">photo 2</div></figure>
+   <p class="hobp">A few of my favorite shots.</p>
+   <!-- Gallery: to add a photo, copy one <figure> line here and one matching <button> line in "gthumbs". -->
+   <div class="gal" id="gal" role="group" aria-roledescription="carousel" aria-label="Photography">
+    <div class="gview">
+     <figure class="on"><img src="assets/about/photography/boats.jpg" alt="Tour boats passing under willow trees" loading="lazy"><figcaption>Boats</figcaption></figure>
+     <figure><img src="assets/about/photography/lilies.jpg" alt="Pink flowers among large green leaves" loading="lazy"><figcaption>Lilies</figcaption></figure>
+     <figure><img src="assets/about/photography/ocean.jpg" alt="A paraglider over the ocean, with wildflowers in front" loading="lazy"><figcaption>Ocean</figcaption></figure>
+     <figure><img src="assets/about/photography/path.jpg" alt="A stone path across a green clearing" loading="lazy"><figcaption>Path</figcaption></figure>
+     <figure><img src="assets/about/photography/sunset.jpg" alt="The sun setting over the ocean" loading="lazy"><figcaption>Sunset</figcaption></figure>
+     <button class="gnav prev" aria-label="Previous photo">‹</button><button class="gnav next" aria-label="Next photo">›</button>
+     <button class="gplay" aria-label="Pause slideshow">Pause</button>
+    </div>
+    <div class="gthumbs">
+     <button aria-label="Show Boats"><img src="assets/about/photography/boats-thumb.jpg" alt="" loading="lazy"></button>
+     <button aria-label="Show Lilies"><img src="assets/about/photography/lilies-thumb.jpg" alt="" loading="lazy"></button>
+     <button aria-label="Show Ocean"><img src="assets/about/photography/ocean-thumb.jpg" alt="" loading="lazy"></button>
+     <button aria-label="Show Path"><img src="assets/about/photography/path-thumb.jpg" alt="" loading="lazy"></button>
+     <button aria-label="Show Sunset"><img src="assets/about/photography/sunset-thumb.jpg" alt="" loading="lazy"></button>
+    </div>
    </div>
   </div>
   <div class="hob" id="foodie">
    <h3>Foodie</h3>
    <div class="post">
-    <div class="ptxt"><h4>On my plate</h4><p>Some of my favorite food.</p>
+    <div class="ptxt"><h4>Pastry run</h4><p>I can’t pick just one, so I get the whole tray.</p>
      <!-- Beli: paste your profile link between the quotes in href="". The button stays hidden while it is empty. -->
-     <a class="btn beli" href="https://beliapp.co/app/rebonker" target="_blank" rel="noopener">See my Beli ↗</a></div>
-    <figure><div class="cv">dish 1</div></figure>
+     <a class="btn beli" href="https://beliapp.co/app/rebonker" target="_blank" rel="noopener">See my Beli ↗</a>
+    </div>
+    <figure><div class="cv"><img src="assets/about/food/bakery.jpg" alt="A tray of assorted pastries" loading="lazy"></div></figure>
    </div>
    <div class="post">
-    <div class="ptxt"><h4>Seconds</h4><p>Another favorite.</p></div>
-    <figure><div class="cv">dish 2</div></figure>
+    <div class="ptxt"><h4>Drinks for the table</h4><p>A lineup from HEYTEA.</p></div>
+    <figure><div class="cv"><img src="assets/about/food/heytea.jpg" alt="Four HEYTEA drinks in a row" loading="lazy"></div></figure>
+   </div>
+   <div class="post tall">
+    <div class="ptxt"><h4>Japanese</h4><p>A seafood rice bowl with noodles on the side.</p></div>
+    <figure><div class="cv"><img src="assets/about/food/japanese.jpg" alt="A seafood rice bowl, seaweed, soup and a plate of noodles" loading="lazy"></div></figure>
+   </div>
+   <div class="post tall">
+    <div class="ptxt"><h4>Lobster roll</h4><p>With fries, of course.</p></div>
+    <figure><div class="cv"><img src="assets/about/food/lobster.jpg" alt="A lobster roll with fries" loading="lazy"></div></figure>
    </div>
   </div>
  </div>
@@ -139,7 +168,7 @@
 
 <dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
 
-<script src="app.js?v=fde0cf7d"></script>
+<script src="app.js?v=ddc51d79"></script>
 <script src="room.js?v=a04f26aa"></script>
 <script>
 // Torn-paper edges for the collage cut-outs, plus header background on scroll.
@@ -159,6 +188,25 @@
   const img=c.querySelector("img");
   if(img&&img.getAttribute("src"))c.classList.add("has-img");else if(img)img.remove()});
  })();
+// Photography gallery: moves on by itself, pauses while the mouse or keyboard is on it.
+(function(){
+ const g=document.getElementById("gal"),sl=[...g.querySelectorAll(".gview figure")],th=[...g.querySelectorAll(".gthumbs button")],pb=g.querySelector(".gplay");
+ let i=0,hold=false,play=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=Date.now(),x0=null;
+ const show=k=>{i=(k+sl.length)%sl.length;last=Date.now();
+  sl.forEach((f,j)=>{f.classList.toggle("on",j===i);f.setAttribute("aria-hidden",j!==i)});
+  th.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-current",j===i)})};
+ const label=()=>{pb.textContent=play?"Pause":"Play";pb.setAttribute("aria-label",play?"Pause slideshow":"Play slideshow")};
+ g.querySelector(".prev").onclick=()=>show(i-1);g.querySelector(".next").onclick=()=>show(i+1);
+ th.forEach((b,j)=>b.onclick=()=>show(j));
+ pb.onclick=()=>{play=!play;last=Date.now();label()};
+ g.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")hold=true});
+ g.addEventListener("pointerleave",()=>{hold=false;last=Date.now()});
+ const v=g.querySelector(".gview");
+ v.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+ v.addEventListener("touchend",e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(i+(d<0?1:-1))});
+ setInterval(()=>{if(play&&!hold&&!g.querySelector(":focus-visible")&&g.offsetParent&&Date.now()-last>=4500)show(i+1)},250);
+ show(0);label();
+})();
 </script>
 </body>
 </html>
