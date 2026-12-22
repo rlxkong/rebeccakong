@@ -100,10 +100,16 @@ h2.sec .n{font:600 26px/1 var(--hand);color:var(--rasp);transform:rotate(-6deg)}
 .seeall{margin:28px 0 0}
 body.sub .seeall{display:none}
 
-/* experience as a clean list */
+/* experience as a vertical timeline: dates | line + dots | details */
 .prog{display:none}
-#exp{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.card{display:grid;grid-template-columns:190px 1fr;column-gap:32px;padding:24px 0;border-bottom:1px solid var(--line);position:relative}
+#exp{--tx:196px;display:flex;flex-direction:column}
+.card{display:grid;grid-template-columns:172px 1fr;column-gap:60px;padding:22px 0;position:relative}
+.card::before{content:"";position:absolute;left:calc(var(--tx) - 1px);top:0;bottom:0;width:2px;background:var(--blush)}
+.card:first-child::before{top:35px}
+.card:last-child::before{bottom:auto;height:35px}
+.card:only-child::before{display:none}
+.card::after{content:"";position:absolute;left:calc(var(--tx) - 7px);top:28px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid var(--rasp)}
+.card:first-child::after{background:var(--rasp)}
 .card small{grid-column:1;grid-row:1/4;font:700 13px/1.7 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--vio)}
 .card h3{grid-column:2;margin:0;font:700 19px/1.35 var(--sans)}
 .card .co{grid-column:2;color:var(--rasp);font-weight:600;font-size:15.5px}
@@ -154,11 +160,11 @@ body.sub .seeall{display:none}
 #cStat{color:var(--vio);font-size:15px}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:56px 0 40px}
-.fcta{display:inline-block;text-decoration:none;font:400 clamp(44px,6vw,72px)/1 var(--serif)}
-.fcta i{color:var(--rasp)}
-.fcta:hover i{text-decoration:underline;text-decoration-color:var(--mari);text-underline-offset:8px}
-.fbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:40px;font-size:14px;color:var(--vio)}
+footer{border-top:1px solid var(--line);padding:28px 0 32px}
+.fbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:var(--vio)}
+.fl{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fl a{color:var(--rasp);font-weight:700;text-decoration:none}
+.fl a:hover{text-decoration:underline;text-underline-offset:4px}
 #copy{color:var(--vio)}
 
 /* forms, dialogs, editing */
@@ -265,7 +271,8 @@ body.editing .ed2{display:flex}
   .hello p{font-size:17px}
   .intro{grid-template-columns:1fr;gap:32px;padding-top:64px}
   .polaroid{max-width:220px}
-  .card{grid-template-columns:1fr}
+  #exp{--tx:7px}
+  .card{grid-template-columns:1fr;padding-left:32px}
   .card small{grid-row:auto;margin-bottom:4px}
   .card h3,.card .co,.card p{grid-column:1}
   .rrow{grid-template-columns:1fr;gap:2px}
