@@ -164,6 +164,7 @@ body.sub .seeall{display:none}
 .post p{margin:0;color:#5a3f66;font-size:17.5px;line-height:1.7;max-width:42ch}
 .post .beli{display:inline-block;margin-top:20px}
 .post .beli[href=""]{display:none}
+.post .plinks2{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15.5px}
 .post figure{margin:0}
 .post .cv{aspect-ratio:4/3;margin:0}
 .post:nth-of-type(even) .cv{transform:rotate(1.2deg)}
