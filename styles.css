@@ -164,7 +164,9 @@ body.sub .seeall{display:none}
 .post p{margin:0;color:#5a3f66;font-size:17.5px;line-height:1.7;max-width:42ch}
 .post .beli{display:inline-block;margin-top:20px}
 .post .beli[href=""]{display:none}
-.post .plinks2{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15.5px}
+.post .plinks2{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font-size:13px;line-height:1.6}
+.post .plinks2 a{color:var(--vio);text-decoration:underline;text-decoration-color:var(--blush);text-underline-offset:3px}
+.post .plinks2 a:hover{color:var(--rasp)}
 .post figure{margin:0}
 .post .cv{aspect-ratio:4/3;margin:0}
 .post:nth-of-type(even) .cv{transform:rotate(1.2deg)}
@@ -371,7 +373,9 @@ body.sub #about.view{padding-top:0}
 .pbody mjx-container{color:var(--aub)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px 0}
 .pair figure{margin:0}
+.team{margin:48px 0 0;padding-left:16px;border-left:3px solid var(--blush);font-size:15.5px;line-height:1.7;color:#5a3f66}
 .ptags{margin:48px 0 18px}
+.team+.ptags{margin-top:26px}
 .related{padding:40px 0 48px;border-top:1px solid var(--line);margin-top:40px}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-bottom:26px}
 .rcard{display:flex;flex-direction:column}
