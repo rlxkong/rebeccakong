@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=cb897921">
+<link rel="stylesheet" href="styles.css?v=510d30c1">
 <script>if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.documentElement.classList.add("local")</script>
 </head>
 <body>
@@ -76,24 +76,34 @@
  <p class="seeall"><a class="more" href="#projects">All projects →</a></p>
  <div class="addrow"><button class="btn p" onclick="editProj()">+ Add project</button></div></div></section>
 
-<!-- ===== FILM STRIP ===== Home page only. To add or swap a photo, change one <img> line (4:3 photos work best). -->
-<div id="film"><div class="wrap filmtop"><h2 class="sec">Through my lens</h2><div class="filmnav"><button aria-label="Scroll photos left">←</button><button aria-label="Scroll photos right">→</button></div></div>
- <div class="strip" tabindex="0" role="group" aria-label="My photos, scroll sideways"><div class="reel">
-  <img src="assets/about/photography/clouds-film.jpg" width="720" height="540" alt="Palm trees at dusk above a layer of clouds" loading="lazy" draggable="false">
-  <img src="assets/about/photography/temple-film.jpg" width="720" height="540" alt="A golden pavilion reflected in a pond" loading="lazy" draggable="false">
-  <img src="assets/about/photography/fish-film.jpg" width="720" height="540" alt="Orange koi crowded together in the water" loading="lazy" draggable="false">
-  <img src="assets/about/photography/waves-film.jpg" width="720" height="540" alt="Waves breaking against dark rocks" loading="lazy" draggable="false">
-  <img src="assets/about/photography/lilies-film.jpg" width="720" height="540" alt="Pink flowers among large green leaves" loading="lazy" draggable="false">
-  <img src="assets/about/photography/harbor-boats-film.jpg" width="720" height="540" alt="Boats docked in a calm harbor" loading="lazy" draggable="false">
-  <img src="assets/about/photography/berries-film.jpg" width="720" height="540" alt="Baskets of raspberries, blueberries and blackberries" loading="lazy" draggable="false">
-  <img src="assets/about/photography/sunset-film.jpg" width="720" height="540" alt="The sun setting over the ocean" loading="lazy" draggable="false">
-  <img src="assets/about/photography/garden-film.jpg" width="720" height="540" alt="Willow trees over a pond full of lotus leaves" loading="lazy" draggable="false">
-  <img src="assets/about/photography/lifeguard-tower-film.jpg" width="720" height="540" alt="A lifeguard tower on the beach with a pier behind it" loading="lazy" draggable="false">
-  <img src="assets/about/photography/flower-field-film.jpg" width="720" height="540" alt="Yellow wildflowers on a bluff above the ocean" loading="lazy" draggable="false">
-  <img src="assets/about/photography/boats-film.jpg" width="720" height="540" alt="Tour boats passing under willow trees" loading="lazy" draggable="false">
- </div></div>
- <div class="wrap"><p class="seeall"><a class="more" href="#photography">See the gallery →</a></p></div>
-</div>
+<!-- ===== SCRATCH PAPER ===== Home page only. Change any of the words here; add class="done" to tick off a to-do. -->
+<div id="scratch"><div class="wrap"><h2 class="sec">Scratch paper</h2>
+ <div class="spaper">
+  <div class="scol">
+   <div><h3>to build</h3><ul class="todo">
+    <li class="done"><a href="projects/hammer.html">a hammer, from scratch</a></li>
+    <li class="done"><a href="projects/pointview.html">something that watches tennis for me</a></li>
+    <li class="done"><a href="projects/auv.html">a robot that goes underwater</a></li>
+    <li class="done"><a href="projects/maze-game.html">a game you can’t win alone</a></li>
+    <li>the next thing…</li></ul></div>
+   <div><svg class="dood" viewBox="0 0 290 170" role="img" aria-label="Doodle of a doubles play on a tennis court">
+     <path d="M9 12C90 9 200 13 281 10c2 50-1 100 1 149-92 3-182-1-272 2C8 110 11 60 9 12z"/><path d="M145 4c2 55-1 110 1 162" stroke-dasharray="7 6"/><path d="M10 34c90 2 180-2 271 0M10 138c90-2 180 2 271 0M78 35c1 34-1 68 0 102M213 35c-1 34 1 68 0 102M79 86c44 1 90-1 133 0"/>
+     <path class="k" d="M34 52l14 14M48 52L34 66M108 106l14 14M122 106l-14 14"/><circle class="k" cx="245" cy="62" r="8"/><circle class="k" cx="184" cy="112" r="8"/><path class="k" d="M54 62c50-34 110-30 176 34M230 96l-3-12M230 96l-12-1"/></svg>
+    <p>doubles: two people, one brain (most days)</p></div>
+  </div>
+  <div class="scol">
+   <figure><div class="cv"><img src="assets/pointview/pv-team-aliens.jpg" alt="Three hand-drawn paper aliens in tennis gear taped to a monitor" loading="lazy"></div><figcaption>the PointView team, very accurate</figcaption></figure>
+   <div><h3>things that need good timing</h3><p>a return of serve<br>a video signal<br>asking for the last pastry</p></div>
+  </div>
+  <div class="scol">
+   <div><svg class="dood" viewBox="0 -14 290 160" role="img" aria-label="Sketch of a hammer with dimension lines">
+     <path d="M62 34c26-2 52 1 78-1 1 12-1 24 0 36-26 2-52-1-78 1-1-12 1-24 0-36zM62 39l-16 3c-1 7 0 14 0 21l16 3M140 38c8-1 15 0 22-1 1 10-1 19 0 28-7 1-15-1-22 0M94 70c-2 24 1 47-1 70 5 2 11 2 17 0-2-23 1-46-1-70"/>
+     <path class="k" d="M46 16h116M46 10v12M162 10v12M186 34v106M180 34h12M180 140h12"/><text x="99" y="8">?</text><text x="200" y="92">check this!</text></svg>
+    <p><s>measure once</s><br>measure twice, mill once</p></div>
+   <figure class="r"><div class="cv"><img src="assets/about/photography/fish-film.jpg" alt="Orange koi crowded together in the water" loading="lazy"></div><figcaption>rush hour. <a href="#photography">more photos →</a></figcaption></figure>
+  </div>
+ </div>
+</div></div>
 
 <section id="about">
  <div class="room" id="room">
@@ -190,27 +200,6 @@
     <figure class="duo"><div class="cv tall"><img src="assets/about/food/japanese.jpg" alt="A seafood rice bowl, seaweed, soup and a plate of noodles" loading="lazy"></div><div class="cv tall"><img src="assets/about/food/lobster.jpg" alt="A lobster roll with fries" loading="lazy"></div></figure>
    </div>
   </div>
-  <!-- FAVORITES SHELF: change the words inside each <span>. -->
-  <div class="hob draft" id="favorites">
-   <h3>Favorites shelf</h3>
-   <ul class="shelf">
-    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M22 34h18v86H22z" fill="#b2497f"/><path d="M42 22h20v98H42z" fill="#7b5994"/><path d="M64 40h16v80H64z" fill="#f2ac3f"/><path d="M84 41l15-4 19 80-15 3z" fill="#ffb9cf"/><path d="M26 46h10M46 36h12M46 42h12M68 52h8" stroke="#fff" stroke-width="3"/></svg><b>Book</b><span>your favorite book</span></li>
-    <li><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="70" r="46" fill="#2f043f"/><circle cx="70" cy="70" r="34" fill="none" stroke="#5c3a78" stroke-width="2"/><circle cx="70" cy="70" r="26" fill="none" stroke="#5c3a78" stroke-width="2"/><circle cx="70" cy="70" r="16" fill="#f2ac3f"/><circle cx="70" cy="70" r="3" fill="#fff"/><path d="M6 28h64v92H6z" fill="#b2497f"/><path d="M18 88c10-26 30-26 40 0" stroke="#ffd7e4" stroke-width="5" fill="none"/><circle cx="38" cy="54" r="9" fill="#ffd7e4"/></svg><b>Song</b><span>your favorite song</span></li>
-    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 112h96l-8 8H20z" fill="#7b5994"/><path d="M14 110c-4-24 18-50 46-50s50 26 46 50c-10 4-20-2-24-12-10-6-34-6-44 0-4 10-14 16-24 12z" fill="#e59a3a"/><path d="M42 64l-6 34M60 60v34M78 64l6 34M26 78l-6 24M94 78l6 24" stroke="#b86f1f" stroke-width="4" stroke-linecap="round"/></svg><b>Snack</b><span>your favorite snack</span></li>
-    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M54 44h13v76H54z" fill="#d9b48a"/><path d="M54 92h13v28H54z" fill="#b98f63"/><path d="M28 18h50v28H28z" fill="#8d8597"/><path d="M78 21h16v22H78z" fill="#f4eef6"/><path d="M18 22h10v20H18z" fill="#5f5769"/></svg><b>Tool</b><span>your favorite tool</span></li>
-    <li><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 26h96v84H12z" fill="#2f043f"/><path d="M20 34h80v68H20z" fill="#ffd0b0"/><circle cx="74" cy="66" r="13" fill="#f2784b"/><path d="M20 74h80v28H20z" fill="#7b5994"/><path d="M40 102V58M40 58c-12-6-18 0-20 6M40 58c-4-12-14-12-18-8M40 58c10-8 18-2 20 4M40 58c4-10 12-10 16-6" stroke="#2f043f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 110l-6 10M90 110l6 10" stroke="#2f043f" stroke-width="5"/></svg><b>Place</b><span>your favorite place</span></li>
-   </ul>
-  </div>
-  <!-- RALLY WITH ME: the game itself is in rally.js. -->
-  <div class="hob" id="rally">
-   <h3>Rally with me</h3>
-   <p class="hobp">Keep the ball going as long as you can. I don’t miss, and it gets faster. Use your mouse, finger or the ← → keys.</p>
-   <div class="rally" id="rallyBox">
-    <div class="rscore"><span>Rally <b id="rallyNow">0</b></span><span>Your best <b id="rallyBest">0</b></span></div>
-    <div class="rcourt"><canvas id="rallyCv" width="600" height="440" tabindex="0" aria-label="Tennis game. Move your racket with the left and right arrow keys."></canvas>
-     <div class="rover"><p id="rallyMsg" role="status"></p><button class="btn p" id="rallyGo">Start rally</button></div></div>
-   </div>
-  </div>
  </div>
  <div class="cwrap"><h2 class="sec" id="cMe">Say hi <span class="n">I read everything</span></h2>
  <div class="cform"><label for="cEmail">Your email</label><input id="cEmail" type="email" placeholder="you@example.com"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="Hi Rebecca…"></textarea><div class="cact"><button class="btn p" onclick="sendMsg()">Send message →</button><span id="cStat"></span></div></div></div></div></section>
@@ -228,22 +217,6 @@
 
 <script src="app.js?v=27e78c36"></script>
 <script src="room.js?v=a04f26aa"></script>
-<script src="rally.js?v=177ce858"></script>
-<script>
-// Film strip: the arrows move it by most of a screen, and it can be dragged with a mouse.
-(function(){
- const f=document.getElementById("film"),s=f.querySelector(".strip"),[l,r]=f.querySelectorAll(".filmnav button");
- const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const ends=()=>{l.disabled=s.scrollLeft<4;r.disabled=s.scrollLeft>s.scrollWidth-s.clientWidth-4};
- const go=d=>s.scrollBy({left:d*s.clientWidth*.7,behavior:calm?"auto":"smooth"});
- l.onclick=()=>go(-1);r.onclick=()=>go(1);s.addEventListener("scroll",ends,{passive:true});addEventListener("resize",ends);
- let x=null,from=0;
- s.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button===0){x=e.clientX;from=s.scrollLeft}});
- addEventListener("pointermove",e=>{if(x!==null)s.scrollLeft=from-(e.clientX-x)});
- addEventListener("pointerup",()=>x=null);
- l.disabled=true;
-})();
-</script>
 <script>
 // Torn-paper edges for the collage cut-outs, plus header background on scroll.
 (function(){
