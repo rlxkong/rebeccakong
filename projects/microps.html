@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Microps | Rebecca Kong</title>
-  <meta name="description" content="Seven projects from Microprocessor Systems at Harvey Mudd, from first FPGA designs to a two-player video game.">
+  <meta name="description" content="Six labs from Microprocessor Systems at Harvey Mudd, from first FPGA designs to AES encryption in hardware.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">   
-  <link rel="stylesheet" href="../styles.css?v=e7141a94">
+  <link rel="stylesheet" href="../styles.css?v=dabb06c3">
 </head>
 <body class="postpage">
   <header>
@@ -21,37 +21,11 @@
     <article class="article">
       <p class="backlink"><a class="more" href="../index.html#projects">← All projects</a></p>
       <h1>Microps</h1>
-      <p class="byline">Rebecca Kong<span>·</span>Fall 2026<span>·</span>7 min read</p>
+      <p class="byline">Rebecca Kong<span>·</span>Fall 2026<span>·</span>4 min read</p>
       
       <div class="pbody">
-<p>Microps is short for Microprocessor Systems (E155), a course at Harvey Mudd College where I designed digital hardware on an FPGA and wrote C for a microcontroller. These are the projects I built, starting with the most recent.</p>
-<div class="toc" role="navigation" aria-label="Sections"><a href="#maze-game">Two-Player Maze Game</a><a href="#aes-accelerator">AES Encryption on an FPGA</a><a href="#iot-temperature">IoT Temperature Monitor</a><a href="#motor-encoder">Motor Speed and Direction Sensor</a><a href="#digital-audio">Digital Audio Player</a><a href="#keypad-scanner">FPGA Keypad Scanner</a><a href="#dev-board">FPGA Development Board</a></div>
-<section class="psec" id="maze-game">
-<h2>Two-Player Maze Game</h2><hr>
-<div class="date">Oct 2026 – Present</div><div class="tags"><span>C</span><span>SystemVerilog</span><span>FPGA</span><span>VGA</span></div>
-<p>This is a two-player maze game where one player controls left and right and the other controls up and down, each with their own joystick. You have to talk to your teammate to reach the goal before the two-minute timer runs out. It was my final project for Microprocessor Systems (E155) at Harvey Mudd, built with my teammate Emily Ing.</p>
-<figure><img src="../assets/microps/maze-system.jpg" width="1250" height="371" alt="System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display." loading="lazy"><figcaption>System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display.</figcaption></figure>
-<h3>How It Works</h3>
-<p>An STM32L432KC microcontroller (MCU) runs the game, and an iCE40 UP5K FPGA draws it on a 640 × 480 VGA monitor. Sixty times a second, the MCU reads both joysticks, moves the dot, checks for walls, and sends the new game state to the FPGA over SPI.</p>
-<figure><img src="../assets/microps/maze-schematic.jpg" width="1241" height="555" alt="Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector." loading="lazy"><figcaption>Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector.</figcaption></figure>
-<h3>Game Logic on the MCU</h3>
-<ul>
-<li><b>Joysticks:</b> the ADC samples one axis from each joystick. The farther a player pushes, the faster the dot moves.</li>
-<li><b>Walls:</b> collision checks stop the dot from passing through walls or leaving the screen.</li>
-<li><b>Timer:</b> players have two minutes to finish. The screen shows “YOU WIN” or “YOU LOSE” when the game ends.</li>
-<li><b>Restart:</b> pressing a joystick moves on to the next maze after a win, or restarts the same maze after a loss.</li>
-<li><b>60 Hz tick:</b> a hardware timer interrupt keeps the game in step with the display’s refresh rate.</li>
-</ul>
-<h3>Video on the FPGA</h3>
-<p>A PLL turns the 12 MHz crystal into a 25.125 MHz pixel clock. A VGA controller uses it to generate the sync signals, and the renderer picks a color for each pixel as it is drawn.</p>
-<h4>Fitting the maze in memory</h4><p>A full frame would not fit in the FPGA’s memory, so we store only the layout. The screen is split into a 40 × 30 grid of 16 × 16 pixel tiles, with one bit per tile for wall or corridor. The whole maze takes 150 bytes and fits in a single block of RAM.</p>
-<h4>Avoiding screen tearing</h4><p>The renderer copies the player position, timer and game mode once per frame, during vertical blanking. Every pixel in a frame then uses the same game state, even if a new SPI packet arrives partway through.</p>
-<div class="pair"><figure><img src="../assets/microps/maze-renderer.jpg" width="890" height="940" alt="Block diagram of the renderer." loading="lazy"><figcaption>Block diagram of the renderer.</figcaption></figure><figure><img src="../assets/microps/maze-spi.jpg" width="933" height="437" alt="Block diagram of the SPI receiver." loading="lazy"><figcaption>Block diagram of the SPI receiver.</figcaption></figure></div>
-<h3>Testing</h3>
-<p>Self-checking SystemVerilog testbenches covered the two most timing-sensitive parts: the VGA timing and the SPI receiver. We then measured the sync signals on the real hardware with an oscilloscope, and they closely matched the expected values of about 31.4 kHz for hsync and 59.8 Hz for vsync.</p>
-<div class="pair"><figure><img src="../assets/microps/maze-hsync.png" width="800" height="503" alt="Measured hsync period." loading="lazy"><figcaption>Measured hsync period.</figcaption></figure><figure><img src="../assets/microps/maze-vsync.png" width="800" height="503" alt="Measured vsync period." loading="lazy"><figcaption>Measured vsync period.</figcaption></figure></div>
-<p><a class="btn p" href="https://github.com/rlxkong/E155-Final-Project" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
-</section>
+<p>Microps is short for Microprocessor Systems (E155), a course at Harvey Mudd College where I designed digital hardware on an FPGA and wrote C for a microcontroller. These are my lab projects, starting with the most recent. For the final project, my team built a <a href="maze-game.html">two-player maze game</a>.</p>
+<div class="toc" role="navigation" aria-label="Sections"><a href="#aes-accelerator">AES Encryption on an FPGA</a><a href="#iot-temperature">IoT Temperature Monitor</a><a href="#motor-encoder">Motor Speed and Direction Sensor</a><a href="#digital-audio">Digital Audio Player</a><a href="#keypad-scanner">FPGA Keypad Scanner</a><a href="#dev-board">FPGA Development Board</a></div>
 <section class="psec" id="aes-accelerator">
 <h2>AES Encryption on an FPGA</h2><hr>
 <div class="date">Nov 2026</div><div class="tags"><span>SystemVerilog</span><span>FPGA</span><span>C</span><span>SPI</span></div>
@@ -161,6 +135,7 @@
     <div class="fbar"><span class="fl"><span>© Rebecca Kong</span><a href="../index.html#contact">Contact me</a></span><span>Claremont, California</span></div>
   </div></footer>
 <script>
+if(location.hash==="#maze-game")location.replace("maze-game.html");
 // Land exactly on the linked section once fonts and layout have settled.
 addEventListener("load",()=>document.fonts.ready.then(()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:"instant"})}));
 </script>

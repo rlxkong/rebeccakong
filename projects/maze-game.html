@@ -1,10 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <title>Microps | Rebecca Kong</title>
-  <meta http-equiv="refresh" content="0; url=microps.html#maze-game">
-  <script>location.replace("microps.html#maze-game");</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-Player Maze Game | Rebecca Kong</title>
+  <meta name="description" content="A two-player maze game that links a microcontroller running the game logic to an FPGA drawing the video.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">   
+  <link rel="stylesheet" href="../styles.css?v=dabb06c3">
 </head>
-<body><p>This page moved. <a href="microps.html#maze-game">Continue</a></p></body>
+<body class="postpage">
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="../index.html#home">Rebecca <i>Kong</i></a>
+        <div class="navl"><a class="l on" href="../index.html#projects">Projects</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="article">
+      <p class="backlink"><a class="more" href="../index.html#projects">← All projects</a></p>
+      <h1>Two-Player Maze Game</h1>
+      <p class="byline">Rebecca Kong<span>·</span>Oct 2026 – Present<span>·</span>2 min read</p>
+      
+      <div class="pbody">
+<p>This is a two-player maze game where one player controls left and right and the other controls up and down, each with their own joystick. You have to talk to your teammate to reach the goal before the two-minute timer runs out. It was my final project for Microprocessor Systems (E155) at Harvey Mudd, built with my teammate Emily Ing.</p>
+<figure><img src="../assets/microps/maze-system.jpg" alt="System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display." loading="lazy"><figcaption>System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display.</figcaption></figure>
+<h2>How It Works</h2><hr>
+<p>An STM32L432KC microcontroller (MCU) runs the game, and an iCE40 UP5K FPGA draws it on a 640 × 480 VGA monitor. Sixty times a second, the MCU reads both joysticks, moves the dot, checks for walls, and sends the new game state to the FPGA over SPI.</p>
+<figure><img src="../assets/microps/maze-schematic.jpg" alt="Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector." loading="lazy"><figcaption>Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector.</figcaption></figure>
+<h2>Game Logic on the MCU</h2><hr>
+<ul>
+<li><b>Joysticks:</b> the ADC samples one axis from each joystick. The farther a player pushes, the faster the dot moves.</li>
+<li><b>Walls:</b> collision checks stop the dot from passing through walls or leaving the screen.</li>
+<li><b>Timer:</b> players have two minutes to finish. The screen shows “YOU WIN” or “YOU LOSE” when the game ends.</li>
+<li><b>Restart:</b> pressing a joystick moves on to the next maze after a win, or restarts the same maze after a loss.</li>
+<li><b>60 Hz tick:</b> a hardware timer interrupt keeps the game in step with the display’s refresh rate.</li>
+</ul>
+<h2>Video on the FPGA</h2><hr>
+<p>A PLL turns the 12 MHz crystal into a 25.125 MHz pixel clock. A VGA controller uses it to generate the sync signals, and the renderer picks a color for each pixel as it is drawn.</p>
+<h3>Fitting the maze in memory</h3><p>A full frame would not fit in the FPGA’s memory, so we store only the layout. The screen is split into a 40 × 30 grid of 16 × 16 pixel tiles, with one bit per tile for wall or corridor. The whole maze takes 150 bytes and fits in a single block of RAM.</p>
+<h3>Avoiding screen tearing</h3><p>The renderer copies the player position, timer and game mode once per frame, during vertical blanking. Every pixel in a frame then uses the same game state, even if a new SPI packet arrives partway through.</p>
+<div class="pair"><figure><img src="../assets/microps/maze-renderer.jpg" alt="Block diagram of the renderer." loading="lazy"><figcaption>Block diagram of the renderer.</figcaption></figure><figure><img src="../assets/microps/maze-spi.jpg" alt="Block diagram of the SPI receiver." loading="lazy"><figcaption>Block diagram of the SPI receiver.</figcaption></figure></div>
+<h2>Testing</h2><hr>
+<p>Self-checking SystemVerilog testbenches covered the two most timing-sensitive parts: the VGA timing and the SPI receiver. We then measured the sync signals on the real hardware with an oscilloscope, and they closely matched the expected values of about 31.4 kHz for hsync and 59.8 Hz for vsync.</p>
+<div class="pair"><figure><img src="../assets/microps/maze-hsync.png" alt="Measured hsync period." loading="lazy"><figcaption>Measured hsync period.</figcaption></figure><figure><img src="../assets/microps/maze-vsync.png" alt="Measured vsync period." loading="lazy"><figcaption>Measured vsync period.</figcaption></figure></div>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Final-Project" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+      </div>
+      <div class="tags ptags"><span>C</span><span>SystemVerilog</span><span>FPGA</span><span>VGA</span></div>
+    </article>
+    <section class="related">
+      <h2 class="sec">More projects</h2>
+      <div class="rgrid">
+<article class="rcard"><a class="rimg fit" href="microps.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/motor-schematic.png" alt="" loading="lazy"></a><div class="date">Fall 2026</div><h3><a href="microps.html">Microps</a></h3><div class="tags"><span>FPGA</span><span>SystemVerilog</span><span>STM32</span><span>C</span></div><p>Six labs from Microprocessor Systems at Harvey Mudd, from first FPGA designs to AES encryption in hardware.</p><a class="more" href="microps.html">View more →</a></article>
+<article class="rcard"><a class="rimg" href="auv.html" tabindex="-1" aria-hidden="true"><img src="../assets/auv/auv-cover.jpg" alt="" loading="lazy"></a><div class="date">Aug 2025 – May 2026</div><h3><a href="auv.html">Autonomous Underwater Vehicle</a></h3><div class="tags"><span>Arduino</span><span>MATLAB</span><span>Sensors</span></div><p>An underwater robot that measures depth, temperature and magnetic flux to locate ferromagnetic objects on the ocean floor.</p><a class="more" href="auv.html">View more →</a></article>
+<article class="rcard"><a class="rimg" href="pointview.html" tabindex="-1" aria-hidden="true"><img src="../assets/pointview/pv-cover.png" alt="" loading="lazy"></a><div class="date">Summer 2025</div><h3><a href="pointview.html">PointView</a></h3><div class="tags"><span>Computer Vision</span><span>YOLOv8</span><span>GridTrackNet</span><span>React</span></div><p>A website that automatically trims tennis match recordings, provides point statistics and lets players take notes.</p><a class="more" href="pointview.html">View more →</a></article>
+      </div>
+      <p><a class="more" href="../index.html#projects">All projects →</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <div class="fbar"><span class="fl"><span>© Rebecca Kong</span><a href="../index.html#contact">Contact me</a></span><span>Claremont, California</span></div>
+  </div></footer>
+</body>
 </html>

@@ -339,7 +339,6 @@ body.sub #about.view{padding-top:0}
 @media(max-width:640px){.pair{grid-template-columns:1fr}.article{padding-top:36px}}
 
 /* Microps project page and cards */
-body:not(.sub) .proj.part{display:none}
 .pbody figure img{height:auto}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0}
 .pbody .toc a{background:#f7eef3;color:var(--aub);padding:8px 13px;font:700 13.5px var(--sans);text-decoration:none}
