@@ -130,7 +130,7 @@ function renderDetail(){const id=(location.hash||"").slice(9),p=S.projects.find(
  document.title=p.title+" – "+S.profile.name}
 
 async function dlResume(){
- const url="assets/Rebecca_Kong_Resume.pdf?v=2026-12";
+ const url="assets/Rebecca_Kong_Resume.pdf?v=2026-12b";
  try{
   const response=await fetch(url);
   if(response.ok){
@@ -182,7 +182,7 @@ if(S.projectEntriesAdded){
 // Projects that have their own page in /projects.
 // To add one: copy projects/project-template.html, add its id + file to PROJECT_PAGES,
 // and add an entry to EXTRA_PROJECTS (it will appear on Home and the Projects page).
-const PROJECT_PAGES={"auv": "projects/auv.html", "pointview": "projects/pointview.html", "bci": "projects/bci.html", "mobile-lectern": "projects/mobile-lectern.html", "maze-game": "projects/maze-game.html", "iot-temperature": "projects/iot-temperature.html", "keypad-scanner": "projects/keypad-scanner.html", "aes-accelerator": "projects/aes-accelerator.html", "motor-encoder": "projects/motor-encoder.html", "digital-audio": "projects/digital-audio.html", "dev-board": "projects/dev-board.html"};
+const PROJECT_PAGES={"hammer": "projects/hammer.html", "auv": "projects/auv.html", "pointview": "projects/pointview.html", "bci": "projects/bci.html", "mobile-lectern": "projects/mobile-lectern.html", "maze-game": "projects/maze-game.html", "iot-temperature": "projects/iot-temperature.html", "keypad-scanner": "projects/keypad-scanner.html", "aes-accelerator": "projects/aes-accelerator.html", "motor-encoder": "projects/motor-encoder.html", "digital-audio": "projects/digital-audio.html", "dev-board": "projects/dev-board.html"};
 // Microps (E155) projects. All of them show on the Microps tab, in this order;
 // ones with "main":1 also show on Home and the Projects page.
 const MICROPS=[
@@ -196,6 +196,7 @@ const MICROPS=[
 ];
 const EXTRA_PROJECTS=[
  ...MICROPS.filter(p=>p.main),
+ {"id": "hammer", "title": "Machinist’s Hammer", "date": "2025-09-01", "dates": "Fall 2025", "tags": "Machining, Manufacturing, GD&T", "desc": "A hammer with an oak handle and a steel head, made from scratch in the machine shop for E4 at Harvey Mudd.", "body": "", "img": "assets/hammer/hammer-diagram.svg", "fit": 1, "url": ""},
  {"id": "auv", "title": "Autonomous Underwater Vehicle", "date": "2025-08-01", "dates": "Aug 2025 – May 2026", "tags": "Arduino, MATLAB, Sensors", "desc": "An underwater robot that measures depth, temperature and magnetic flux to locate ferromagnetic objects on the ocean floor.", "body": "Designed and integrated multi-sensor circuitry for an autonomous underwater vehicle supporting ocean-sampling and environmental monitoring.\nInterfaced six sensor systems, including GPS, IMU, pressure, temperature, motor-current, and magnetometer sensors, with Arduino for onboard data acquisition.\nDeveloped MATLAB code to analyze sensor data for water-current mapping and magnetic-object detection.", "img": "assets/auv/auv-cover.jpg", "url": ""},
  {"id": "pointview", "title": "PointView", "date": "2025-06-01", "dates": "Summer 2025", "tags": "Computer Vision, YOLOv8, GridTrackNet, React", "desc": "A website that automatically trims tennis match recordings, provides point statistics and lets players take notes.", "body": "Built in the Entrepreneurship Studio Program at Harvey Mudd College.\nTrained a customized YOLOv8 object-detection model for tennis footage.\nImplemented the keypoint-to-minicourt mapping that turns raw match footage into a birds-eye view.", "img": "assets/pointview/pv-cover.png", "url": ""},
  {"id": "bci", "title": "BCI Wireless Headstage", "date": "2026-08-01", "dates": "Aug 2026 – Dec 2026", "tags": "ESP32, Embedded Systems, Wireless", "desc": "An industry-sponsored project with Blackrock Neurotech to deliver a wireless data transmission device for a brain-computer interface (BCI).", "body": "Designing and implementing a low power, high data transfer rate wireless device for collecting brain signal data for training purposes.\nProfiling data throughput with different ESP32 microcontrollers to integrate the wireless connection for the data transmission process.", "img": "", "url": ""},
