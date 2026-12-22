@@ -129,7 +129,7 @@ function renderDetail(){const id=(location.hash||"").slice(9),p=S.projects.find(
  document.title=p.title+" – "+S.profile.name}
 
 async function dlResume(){
- const url="assets/Rebecca_Kong_Resume.pdf";
+ const url="assets/Rebecca_Kong_Resume.pdf?v=2026-12";
  try{
   const response=await fetch(url);
   if(response.ok){
