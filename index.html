@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20f2d6b3">
+<link rel="stylesheet" href="styles.css?v=c17efe96">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -87,7 +87,6 @@
       sides swap by themselves. Copy a whole post to add another. To add a photo, put it in
       assets/about/ and replace the words inside <div class="cv">...</div> with
       <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
- <div class="toc" role="navigation" aria-label="About sections"><a href="#tennis">Tennis</a><a href="#photography">Photography</a><a href="#foodie">Foodie</a></div>
  <div class="hobs">
   <div class="hob" id="tennis">
    <h3>Tennis</h3>
@@ -125,7 +124,7 @@
      <figure><img src="assets/about/photography/flower-field.jpg" alt="Yellow wildflowers on a bluff above the ocean" loading="lazy"></figure>
      <figure><img src="assets/about/photography/harbor-boats.jpg" alt="Boats docked in a calm harbor" loading="lazy"></figure>
      <button class="gnav prev" aria-label="Previous photo">‹</button><button class="gnav next" aria-label="Next photo">›</button>
-     <button class="gplay" aria-label="Pause slideshow">Pause</button>
+     <button class="gplay" aria-label="Pause slideshow"></button>
     </div>
     <div class="gthumbs">
      <button aria-label="Show Boats"><img src="assets/about/photography/boats-thumb.jpg" alt="" loading="lazy"></button>
@@ -197,11 +196,13 @@
 // Photography gallery: moves on by itself, pauses while the mouse or keyboard is on it.
 (function(){
  const g=document.getElementById("gal"),sl=[...g.querySelectorAll(".gview figure")],th=[...g.querySelectorAll(".gthumbs button")],pb=g.querySelector(".gplay");
- let i=0,hold=false,play=!matchMedia("(prefers-reduced-motion: reduce)").matches,last=Date.now(),x0=null;
+ let i=0,hold=false,calm=matchMedia("(prefers-reduced-motion: reduce)").matches,play=!calm,last=Date.now(),x0=null;
  const show=k=>{i=(k+sl.length)%sl.length;last=Date.now();
   sl.forEach((f,j)=>{f.classList.toggle("on",j===i);f.setAttribute("aria-hidden",j!==i)});
-  th.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-current",j===i)})};
- const label=()=>{pb.textContent=play?"Pause":"Play";pb.setAttribute("aria-label",play?"Pause slideshow":"Play slideshow")};
+  th.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-current",j===i)});
+  // slide the thumbnail row so the current photo stays in the middle
+  const t=th[i],row=t.parentNode;row.scrollTo({left:t.offsetLeft-(row.clientWidth-t.offsetWidth)/2,behavior:calm?"auto":"smooth"})};
+ const label=()=>{pb.innerHTML=`<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="${play?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M4 2l10 6-10 6z"}"/></svg>`;pb.setAttribute("aria-label",play?"Pause slideshow":"Play slideshow")};
  g.querySelector(".prev").onclick=()=>show(i-1);g.querySelector(".next").onclick=()=>show(i+1);
  th.forEach((b,j)=>b.onclick=()=>show(j));
  pb.onclick=()=>{play=!play;last=Date.now();label()};
