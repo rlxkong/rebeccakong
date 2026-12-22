@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=60676f27">
+<link rel="stylesheet" href="styles.css?v=c175b9e1">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -117,7 +117,7 @@
   <img src="assets/roll/pastries.jpg" width="693" height="520" alt="A tray of assorted pastries" loading="lazy">
   <img src="assets/roll/lectern.jpg" width="396" height="520" alt="Holding the folding lectern open in a garden" loading="lazy">
   <img src="assets/roll/auv-lab.jpg" width="390" height="520" alt="The AUV frame sitting on the lab floor" loading="lazy">
- </div></div><button class="gplay" type="button"></button></div>
+ </div></div></div>
 </div>
 
 <section id="about">
@@ -224,14 +224,10 @@
 <script src="app.js?v=27e78c36"></script>
 <script src="room.js?v=a04f26aa"></script>
 <script>
-// Candid roll: a second copy of the photos follows the first, so the loop has no visible seam.
+// Candids: a second copy of the photos follows the first, so the loop has no visible seam.
 (function(){
- const r=document.getElementById("roll"),a=r.querySelector(".rset"),b=a.cloneNode(true),p=r.querySelector("button");
- let play=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const a=document.querySelector("#roll .rset"),b=a.cloneNode(true);
  b.setAttribute("aria-hidden","true");b.querySelectorAll("img").forEach(i=>i.alt="");a.after(b);
- const set=()=>{r.classList.toggle("still",!play);p.setAttribute("aria-label",play?"Pause the photos":"Play the photos");
-  p.innerHTML=`<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="${play?"M3 2h3.5v12H3zM9.5 2H13v12H9.5z":"M4 2l10 6-10 6z"}"/></svg>`};
- p.onclick=()=>{play=!play;set()};set();
 })();
 </script>
 <script>

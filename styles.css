@@ -143,17 +143,15 @@ body.sub #scratch{display:none}
 @media(max-width:1020px){.spaper{grid-template-columns:1fr 1fr;padding:46px 40px}.scol:nth-child(3){grid-column:1/-1;flex-direction:row;align-items:flex-start}.scol:nth-child(3)>*{flex:1}}
 @media(max-width:700px){#scratch{padding-bottom:64px}.spaper{grid-template-columns:1fr;padding:36px 26px 40px;gap:42px;font-size:24px}.scol,.scol:nth-child(3){flex-direction:column;gap:42px;align-items:stretch}.scol:nth-child(2){padding-top:0}}
 
-/* looping roll of candids */
+/* candid photos that scroll and loop */
 .spage{display:block;width:100%;height:auto;box-shadow:0 10px 30px rgba(47,4,63,.13)}
-.roll{position:relative;margin-top:72px;background:var(--aub);overflow:hidden}
-.reel{--hole:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='10'%3E%3Crect x='6' width='14' height='10' rx='2.5' fill='%23fff'/%3E%3C/svg%3E");display:flex;width:max-content;animation:roll 70s linear infinite}
-.rset{display:flex;flex:none;gap:10px;padding:32px 10px 32px 0;background:var(--hole) 0 11px/26px 10px repeat-x,var(--hole) 0 calc(100% - 11px)/26px 10px repeat-x}
-.rset img{display:block;height:260px;width:auto;border-radius:3px}
-.roll:hover .reel,.roll.still .reel{animation-play-state:paused}
-.roll .gplay{right:18px;bottom:44px;width:34px;height:34px}
+.roll{margin-top:72px;overflow:hidden}
+.reel{display:flex;width:max-content;animation:roll 70s linear infinite}
+.rset{display:flex;flex:none;gap:16px;padding-right:16px}
+.rset img{display:block;height:280px;width:auto}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.roll{overflow-x:auto}}
-@media(max-width:700px){.roll{margin-top:48px}.rset img{height:190px}.reel{animation-duration:52s}}
+@media(max-width:700px){.roll{margin-top:48px}.rset{gap:10px;padding-right:10px}.rset img{height:200px}.reel{animation-duration:52s}}
 
 /* projects: taped photos */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
