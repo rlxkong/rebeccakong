@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=bae13a3a">
+<link rel="stylesheet" href="styles.css?v=1675e44d">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -83,32 +83,43 @@
   </div>
  </div>
  <div class="wrap"><h2 class="sec">About me</h2><div class="about"><p id="aboutTxt"></p></div>
- <!-- Hobbies. To add a photo, put it in assets/about/ and replace the words inside
-      <div class="cv">...</div> with <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
+ <!-- Hobbies, blog style: each <div class="post"> is some words plus one picture, and the
+      sides swap by themselves. Copy a whole post to add another. To add a photo, put it in
+      assets/about/ and replace the words inside <div class="cv">...</div> with
+      <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
  <div class="toc" role="navigation" aria-label="About sections"><a href="#tennis">Tennis</a><a href="#photography">Photography</a><a href="#foodie">Foodie</a></div>
  <div class="hobs">
   <div class="hob" id="tennis">
-   <div class="hobt"><h3>Tennis</h3><p>I’m a team captain for CMS women’s tennis (NCAA Division III). I also helped build <a href="projects/pointview.html">PointView</a>, a tool that analyzes match video.</p></div>
-   <div class="hobp">
+   <h3>Tennis</h3>
+   <div class="post">
+    <div class="ptxt"><h4>On the team</h4><p>I’m a team captain for CMS women’s tennis (NCAA Division III). I help run practices, mentor teammates and keep everyone talking to each other.</p></div>
     <figure><div class="cv">match day</div></figure>
-    <figure><div class="cv">the team</div></figure>
-    <figure><div class="cv"><img style="object-position:2% 50%" src="assets/pointview/pv-keypoints.jpg" alt="PointView tracking the players, ball and court lines in a tennis match" loading="lazy"></div><figcaption>PointView at work</figcaption></figure>
+   </div>
+   <div class="post">
+    <div class="ptxt"><h4>Off the court</h4><p>I also helped build <a href="projects/pointview.html">PointView</a>, a tool that tracks the players and the ball in match video.</p></div>
+    <figure><div class="cv"><img style="object-position:0 50%" src="assets/pointview/pv-keypoints.jpg" alt="PointView tracking the players, ball and court lines in a tennis match" loading="lazy"></div><figcaption>PointView at work</figcaption></figure>
    </div>
   </div>
   <div class="hob" id="photography">
-   <div class="hobt"><h3>Photography</h3><p>A few of my favorite shots.</p></div>
-   <div class="hobp">
+   <h3>Photography</h3>
+   <div class="post">
+    <div class="ptxt"><h4>Behind the camera</h4><p>A few of my favorite shots.</p></div>
     <figure><div class="cv">photo 1</div></figure>
+   </div>
+   <div class="post">
+    <div class="ptxt"><h4>One more</h4><p>Another favorite.</p></div>
     <figure><div class="cv">photo 2</div></figure>
-    <figure><div class="cv">photo 3</div></figure>
    </div>
   </div>
   <div class="hob" id="foodie">
-   <div class="hobt"><h3>Foodie</h3><p>Some of my favorite food.</p></div>
-   <div class="hobp">
+   <h3>Foodie</h3>
+   <div class="post">
+    <div class="ptxt"><h4>On my plate</h4><p>Some of my favorite food.</p></div>
     <figure><div class="cv">dish 1</div></figure>
+   </div>
+   <div class="post">
+    <div class="ptxt"><h4>Seconds</h4><p>Another favorite.</p></div>
     <figure><div class="cv">dish 2</div></figure>
-    <figure><div class="cv">dish 3</div></figure>
    </div>
   </div>
  </div>
