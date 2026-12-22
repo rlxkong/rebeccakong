@@ -162,6 +162,8 @@ body.sub .seeall{display:none}
 .post:nth-of-type(even) .ptxt{order:2}
 .post h4{font:400 30px/1.15 var(--serif);margin:0 0 10px}
 .post p{margin:0;color:#5a3f66;font-size:17.5px;line-height:1.7;max-width:42ch}
+.post .beli{display:inline-block;margin-top:20px}
+.post .beli[href=""]{display:none}
 .post figure{margin:0}
 .post .cv{aspect-ratio:4/3;margin:0}
 .post:nth-of-type(even) .cv{transform:rotate(1.2deg)}
