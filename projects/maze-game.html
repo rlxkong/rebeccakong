@@ -25,7 +25,7 @@
       
       <div class="pbody">
 <p>This is a two-player maze game where one player controls left and right and the other controls up and down, each with their own joystick. You have to talk to your teammate to reach the goal before the two-minute timer runs out. It was my final project for Microprocessor Systems (E155) at Harvey Mudd, built with my teammate Emily Ing.</p>
-<figure><img src="../assets/microps/maze-system.jpg" alt="System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display." loading="lazy"><figcaption>System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display.</figcaption></figure>
+<figure><img src="../assets/microps/maze-photo-maze.jpg" alt="The maze on the VGA monitor, with the two joysticks in front." loading="lazy"><figcaption>The maze on the VGA monitor, with the two joysticks in front.</figcaption></figure><figure><img src="../assets/microps/maze-system.jpg" alt="System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display." loading="lazy"><figcaption>System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display.</figcaption></figure>
 <h2>How It Works</h2><hr>
 <p>An STM32L432KC microcontroller (MCU) runs the game, and an iCE40 UP5K FPGA draws it on a 640 × 480 VGA monitor. Sixty times a second, the MCU reads both joysticks, moves the dot, checks for walls, and sends the new game state to the FPGA over SPI.</p>
 <figure><img src="../assets/microps/maze-schematic.jpg" alt="Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector." loading="lazy"><figcaption>Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector.</figcaption></figure>
@@ -37,7 +37,7 @@
 <li><b>Restart:</b> pressing a joystick moves on to the next maze after a win, or restarts the same maze after a loss.</li>
 <li><b>60 Hz tick:</b> a hardware timer interrupt keeps the game in step with the display’s refresh rate.</li>
 </ul>
-<h2>Video on the FPGA</h2><hr>
+<div class="pair"><figure><img src="../assets/microps/maze-photo-win.jpg" alt="Reaching the goal in time." loading="lazy"><figcaption>Reaching the goal in time.</figcaption></figure><figure><img src="../assets/microps/maze-photo-lose.jpg" alt="Running out of time." loading="lazy"><figcaption>Running out of time.</figcaption></figure></div><h2>Video on the FPGA</h2><hr>
 <p>A PLL turns the 12 MHz crystal into a 25.125 MHz pixel clock. A VGA controller uses it to generate the sync signals, and the renderer picks a color for each pixel as it is drawn.</p>
 <h3>Fitting the maze in memory</h3><p>A full frame would not fit in the FPGA’s memory, so we store only the layout. The screen is split into a 40 × 30 grid of 16 × 16 pixel tiles, with one bit per tile for wall or corridor. The whole maze takes 150 bytes and fits in a single block of RAM.</p>
 <h3>Avoiding screen tearing</h3><p>The renderer copies the player position, timer and game mode once per frame, during vertical blanking. Every pixel in a frame then uses the same game state, even if a new SPI packet arrives partway through.</p>
