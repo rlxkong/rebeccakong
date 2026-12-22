@@ -117,6 +117,33 @@ body.sub .seeall{display:none}
 .card .co{grid-column:2;color:var(--rasp);font-weight:600;font-size:15.5px}
 .card p{grid-column:2;margin:8px 0 0;color:#5a3f66;font-size:16px;max-width:60ch}
 
+/* currently: sticky notes on the home page */
+#now{padding-bottom:72px}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
+.note{background:#fff3c4;padding:26px 18px 20px;min-height:158px;box-shadow:0 8px 18px rgba(47,4,63,.12);transform:rotate(-2deg);position:relative}
+.note:nth-child(2){background:var(--blush);transform:rotate(1.6deg)}
+.note:nth-child(3){background:#e9dff3;transform:rotate(-1deg)}
+.note:nth-child(4){background:#ffe0b0;transform:rotate(2.2deg)}
+.note:nth-child(5){background:#dcefdc;transform:rotate(-1.6deg)}
+.note b{font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#5f3f78}
+.note p{margin:8px 0 0;font:600 25px/1.12 var(--hand);color:#3b2a4a}
+@media(max-width:1020px){.notes{grid-template-columns:repeat(6,minmax(0,1fr))}.note{grid-column:span 2}.note:nth-child(n+4){grid-column:span 3;min-height:120px}}
+@media(max-width:700px){#now{padding-bottom:56px}.notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}.note,.note:nth-child(4){grid-column:auto;min-height:140px}.note:nth-child(5){grid-column:1/-1;min-height:0}}
+/* Mango the bird (mango.js) */
+.mango{position:absolute;z-index:20;width:48px;height:62px;padding:0;border:0;background:none;cursor:pointer}
+.mango[hidden]{display:none}
+.mango:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
+.mclip{position:absolute;left:0;top:0;width:48px;height:94px;pointer-events:none}
+.mango.popping .mclip{height:61px;overflow:hidden}
+.mango.right .mclip{transform:scaleX(-1)}
+.mclip svg{display:block;overflow:visible}
+.mwing{transform-origin:5px -24px}.mhead{transform-origin:-3px -28px;animation:mtilt 5s infinite}
+.mango.flap .mwing{animation:mflap .14s infinite alternate}
+@keyframes mflap{to{transform:rotate(-58deg)}}
+@keyframes mtilt{0%,68%,92%,100%{transform:none}74%,86%{transform:rotate(-17deg)}}
+.mbub{position:absolute;bottom:calc(100% + 6px);left:50%;width:max-content;max-width:210px;background:#fff;color:var(--aub);border:2px solid var(--aub);border-radius:14px;padding:5px 12px;font:600 20px/1.15 var(--hand);opacity:0;visibility:hidden;transform:translateX(calc(-50% + var(--shift,0px)));transition:opacity .2s}
+.mbub.on{opacity:1;visibility:visible}
+
 /* projects: taped photos */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
 .filters:empty{display:none}
