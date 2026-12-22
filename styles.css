@@ -109,12 +109,12 @@ body.sub .seeall{display:none}
 .card:last-child::before{bottom:auto;height:35px}
 .card:only-child::before{display:none}
 .card::after{content:"";position:absolute;left:calc(var(--tx) - 7px);top:28px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid var(--rasp)}
-.card:first-child::after{background:var(--rasp)}
+.card.now::after{background:var(--rasp)}
 .card small{grid-column:1;grid-row:1/4;font:700 13px/1.7 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--vio)}
 .card h3{grid-column:2;margin:0;font:700 19px/1.35 var(--sans)}
 .card .co{grid-column:2;color:var(--rasp);font-weight:600;font-size:15.5px}
 .card p{grid-column:2;margin:8px 0 0;color:#5a3f66;font-size:16px;max-width:60ch}
-.card:first-child h3::after{content:"now";margin-left:10px;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--blush);color:var(--aub);padding:4px 8px;vertical-align:3px}
+.card.now h3::after{content:"now";margin-left:10px;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--blush);color:var(--aub);padding:4px 8px;vertical-align:3px}
 
 /* projects: taped photos */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
