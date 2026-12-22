@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=8abd4531">
+<link rel="stylesheet" href="styles.css?v=d3a30c97">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -74,6 +74,25 @@
  <div id="projs"></div>
  <p class="seeall"><a class="more" href="#projects">All projects →</a></p>
  <div class="addrow"><button class="btn p" onclick="editProj()">+ Add project</button></div></div></section>
+
+<!-- ===== FILM STRIP ===== Home page only. To add or swap a photo, change one <img> line (4:3 photos work best). -->
+<div id="film"><div class="wrap filmtop"><h2 class="sec">Through my lens</h2><div class="filmnav"><button aria-label="Scroll photos left">←</button><button aria-label="Scroll photos right">→</button></div></div>
+ <div class="strip" tabindex="0" role="group" aria-label="My photos, scroll sideways"><div class="reel">
+  <img src="assets/about/photography/clouds-film.jpg" width="720" height="540" alt="Palm trees at dusk above a layer of clouds" loading="lazy" draggable="false">
+  <img src="assets/about/photography/temple-film.jpg" width="720" height="540" alt="A golden pavilion reflected in a pond" loading="lazy" draggable="false">
+  <img src="assets/about/photography/fish-film.jpg" width="720" height="540" alt="Orange koi crowded together in the water" loading="lazy" draggable="false">
+  <img src="assets/about/photography/waves-film.jpg" width="720" height="540" alt="Waves breaking against dark rocks" loading="lazy" draggable="false">
+  <img src="assets/about/photography/lilies-film.jpg" width="720" height="540" alt="Pink flowers among large green leaves" loading="lazy" draggable="false">
+  <img src="assets/about/photography/harbor-boats-film.jpg" width="720" height="540" alt="Boats docked in a calm harbor" loading="lazy" draggable="false">
+  <img src="assets/about/photography/berries-film.jpg" width="720" height="540" alt="Baskets of raspberries, blueberries and blackberries" loading="lazy" draggable="false">
+  <img src="assets/about/photography/sunset-film.jpg" width="720" height="540" alt="The sun setting over the ocean" loading="lazy" draggable="false">
+  <img src="assets/about/photography/garden-film.jpg" width="720" height="540" alt="Willow trees over a pond full of lotus leaves" loading="lazy" draggable="false">
+  <img src="assets/about/photography/lifeguard-tower-film.jpg" width="720" height="540" alt="A lifeguard tower on the beach with a pier behind it" loading="lazy" draggable="false">
+  <img src="assets/about/photography/flower-field-film.jpg" width="720" height="540" alt="Yellow wildflowers on a bluff above the ocean" loading="lazy" draggable="false">
+  <img src="assets/about/photography/boats-film.jpg" width="720" height="540" alt="Tour boats passing under willow trees" loading="lazy" draggable="false">
+ </div></div>
+ <div class="wrap"><p class="seeall"><a class="more" href="#photography">See the gallery →</a></p></div>
+</div>
 
 <section id="about">
  <div class="room" id="room">
@@ -175,6 +194,21 @@
 
 <script src="app.js?v=27e78c36"></script>
 <script src="room.js?v=a04f26aa"></script>
+<script>
+// Film strip: the arrows move it by most of a screen, and it can be dragged with a mouse.
+(function(){
+ const f=document.getElementById("film"),s=f.querySelector(".strip"),[l,r]=f.querySelectorAll(".filmnav button");
+ const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const ends=()=>{l.disabled=s.scrollLeft<4;r.disabled=s.scrollLeft>s.scrollWidth-s.clientWidth-4};
+ const go=d=>s.scrollBy({left:d*s.clientWidth*.7,behavior:calm?"auto":"smooth"});
+ l.onclick=()=>go(-1);r.onclick=()=>go(1);s.addEventListener("scroll",ends,{passive:true});addEventListener("resize",ends);
+ let x=null,from=0;
+ s.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button===0){x=e.clientX;from=s.scrollLeft}});
+ addEventListener("pointermove",e=>{if(x!==null)s.scrollLeft=from-(e.clientX-x)});
+ addEventListener("pointerup",()=>x=null);
+ l.disabled=true;
+})();
+</script>
 <script>
 // Torn-paper edges for the collage cut-outs, plus header background on scroll.
 (function(){
