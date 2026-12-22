@@ -39,7 +39,7 @@ function render(){
  
  
  $("aboutTxt").textContent=p.about;$("copy").textContent="© "+new Date().getFullYear()+" "+p.name;
- $("exp").innerHTML=S.exp.length?S.exp.map(e=>`<div class="card${/present/i.test(e.end)?" now":""}"><h3>${esc(e.role)}</h3><div class="co">${esc(e.company)}</div><p>${esc(e.sub||e.desc)}</p><small>${esc([e.start,e.end].filter(Boolean).join(" — "))}</small></div>`).join(""):'<div class="empty">No experience yet.</div>';
+ $("exp").innerHTML=S.exp.length?S.exp.map(e=>`<div class="card"><h3>${esc(e.role)}</h3><div class="co">${esc(e.company)}</div><p>${esc(e.sub||e.desc)}</p><small>${esc([e.start,e.end].filter(Boolean).join(" — "))}</small></div>`).join(""):'<div class="empty">No experience yet.</div>';
  const all=["All","Embedded","FPGA","Software","Mechanical"];if(!all.includes(filter))filter="All";
  $("filters").innerHTML=all.length>1?all.map(t=>`<button class="chip ${t===filter?"on":""}" onclick="setF(this.dataset.t)" data-t="${esc(t)}">${esc(t)}</button>`).join(""):"";
  const list=[...S.projects].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).filter(x=>filter==="All"||catsOf(x).includes(filter));
@@ -201,7 +201,7 @@ EXTRA_PROJECTS.forEach(p=>{const i=S.projects.findIndex(x=>x.id===p.id);if(i<0)S
 const _r=render;render=function(){_r();if((location.hash||"").startsWith("#project-"))renderDetail()};
 function route2(){let h=(location.hash||"").slice(1),pg=h;
  if(h==="experience")h=pg="resume";
- const toC=h==="contact";if(toC)h=pg="about";
+ const at={contact:"cMe",tennis:"tennis",photography:"photography",foodie:"foodie"}[h];if(at)h=pg="about";
  const det=h.startsWith("project-");
  if(det)pg="detail";else if(!VIEWS.includes(h)||h==="detail")pg=h="home";
  const HOME=["home","experience","projects","about"];
@@ -210,7 +210,7 @@ function route2(){let h=(location.hash||"").slice(1),pg=h;
  const nv=det?"projects":pg;
  document.querySelectorAll("nav a.l").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+nv));
  if(det)renderDetail();else document.title=S.profile.name+" – Portfolio";
- if(toC)$("cMe").scrollIntoView();else scrollTo(0,0);updProg()}
+ if(at)$(at).scrollIntoView({behavior:"instant"});else scrollTo(0,0);updProg()}
 VIEWS.forEach(v=>$(v).classList.add("view"));
 function route(){let h=(location.hash||"").slice(1);if(!VIEWS.includes(h))h="home";
  VIEWS.forEach(v=>$(v).classList.toggle("on",h==="home"||v===h));

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=6dee5807">
+<link rel="stylesheet" href="styles.css?v=bae13a3a">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -83,6 +83,35 @@
   </div>
  </div>
  <div class="wrap"><h2 class="sec">About me</h2><div class="about"><p id="aboutTxt"></p></div>
+ <!-- Hobbies. To add a photo, put it in assets/about/ and replace the words inside
+      <div class="cv">...</div> with <img src="assets/about/your-photo.jpg" alt="what it shows">. -->
+ <div class="toc" role="navigation" aria-label="About sections"><a href="#tennis">Tennis</a><a href="#photography">Photography</a><a href="#foodie">Foodie</a></div>
+ <div class="hobs">
+  <div class="hob" id="tennis">
+   <div class="hobt"><h3>Tennis</h3><p>I’m a team captain for CMS women’s tennis (NCAA Division III). I also helped build <a href="projects/pointview.html">PointView</a>, a tool that analyzes match video.</p></div>
+   <div class="hobp">
+    <figure><div class="cv">match day</div></figure>
+    <figure><div class="cv">the team</div></figure>
+    <figure><div class="cv"><img style="object-position:2% 50%" src="assets/pointview/pv-keypoints.jpg" alt="PointView tracking the players, ball and court lines in a tennis match" loading="lazy"></div><figcaption>PointView at work</figcaption></figure>
+   </div>
+  </div>
+  <div class="hob" id="photography">
+   <div class="hobt"><h3>Photography</h3><p>A few of my favorite shots.</p></div>
+   <div class="hobp">
+    <figure><div class="cv">photo 1</div></figure>
+    <figure><div class="cv">photo 2</div></figure>
+    <figure><div class="cv">photo 3</div></figure>
+   </div>
+  </div>
+  <div class="hob" id="foodie">
+   <div class="hobt"><h3>Foodie</h3><p>Some of my favorite food.</p></div>
+   <div class="hobp">
+    <figure><div class="cv">dish 1</div></figure>
+    <figure><div class="cv">dish 2</div></figure>
+    <figure><div class="cv">dish 3</div></figure>
+   </div>
+  </div>
+ </div>
  <div class="cwrap"><h2 class="sec" id="cMe">Say hi <span class="n">I read everything</span></h2>
  <div class="cform"><label for="cEmail">Your email</label><input id="cEmail" type="email" placeholder="you@example.com"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="Hi Rebecca…"></textarea><div class="cact"><button class="btn p" onclick="sendMsg()">Send message →</button><span id="cStat"></span></div></div></div></div></section>
 
@@ -97,7 +126,7 @@
 
 <dialog id="dlg"><form method="dialog" id="frm"></form></dialog>
 
-<script src="app.js?v=89501007"></script>
+<script src="app.js?v=857a138b"></script>
 <script src="room.js?v=a04f26aa"></script>
 <script>
 // Torn-paper edges for the collage cut-outs, plus header background on scroll.
