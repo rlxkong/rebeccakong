@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Microps | Rebecca Kong</title>
+  <meta name="description" content="Seven projects from Microprocessor Systems at Harvey Mudd, from first FPGA designs to a two-player video game.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">   
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="postpage">
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="../index.html#home">Rebecca <i>Kong</i></a>
+        <div class="navl"><a class="l on" href="../index.html#projects">Projects</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="article">
+      <p class="backlink"><a class="more" href="../index.html#projects">← All projects</a></p>
+      <h1>Microps</h1>
+      <p class="byline">Rebecca Kong<span>·</span>Fall 2026<span>·</span>7 min read</p>
+      
+      <div class="pbody">
+<p>Microps is short for Microprocessor Systems (E155), a course at Harvey Mudd College where I designed digital hardware on an FPGA and wrote C for a microcontroller. These are the projects I built, starting with the most recent.</p>
+<div class="toc" role="navigation" aria-label="Sections"><a href="#maze-game">Two-Player Maze Game</a><a href="#aes-accelerator">AES Encryption on an FPGA</a><a href="#iot-temperature">IoT Temperature Monitor</a><a href="#motor-encoder">Motor Speed and Direction Sensor</a><a href="#digital-audio">Digital Audio Player</a><a href="#keypad-scanner">FPGA Keypad Scanner</a><a href="#dev-board">FPGA Development Board</a></div>
+<section class="psec" id="maze-game">
+<h2>Two-Player Maze Game</h2><hr>
+<div class="date">Oct 2026 – Present</div><div class="tags"><span>C</span><span>SystemVerilog</span><span>FPGA</span><span>VGA</span></div>
+<p>This is a two-player maze game where one player controls left and right and the other controls up and down, each with their own joystick. You have to talk to your teammate to reach the goal before the two-minute timer runs out. It was my final project for Microprocessor Systems (E155) at Harvey Mudd, built with my teammate Emily Ing.</p>
+<figure><img src="../assets/microps/maze-system.jpg" width="1250" height="371" alt="System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display." loading="lazy"><figcaption>System block diagram: joysticks to the MCU, MCU to the FPGA over SPI, and FPGA to the VGA display.</figcaption></figure>
+<h3>How It Works</h3>
+<p>An STM32L432KC microcontroller (MCU) runs the game, and an iCE40 UP5K FPGA draws it on a 640 × 480 VGA monitor. Sixty times a second, the MCU reads both joysticks, moves the dot, checks for walls, and sends the new game state to the FPGA over SPI.</p>
+<figure><img src="../assets/microps/maze-schematic.jpg" width="1241" height="555" alt="Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector." loading="lazy"><figcaption>Schematic of the full circuit: joysticks, MCU, FPGA and VGA connector.</figcaption></figure>
+<h3>Game Logic on the MCU</h3>
+<ul>
+<li><b>Joysticks:</b> the ADC samples one axis from each joystick. The farther a player pushes, the faster the dot moves.</li>
+<li><b>Walls:</b> collision checks stop the dot from passing through walls or leaving the screen.</li>
+<li><b>Timer:</b> players have two minutes to finish. The screen shows “YOU WIN” or “YOU LOSE” when the game ends.</li>
+<li><b>Restart:</b> pressing a joystick moves on to the next maze after a win, or restarts the same maze after a loss.</li>
+<li><b>60 Hz tick:</b> a hardware timer interrupt keeps the game in step with the display’s refresh rate.</li>
+</ul>
+<h3>Video on the FPGA</h3>
+<p>A PLL turns the 12 MHz crystal into a 25.125 MHz pixel clock. A VGA controller uses it to generate the sync signals, and the renderer picks a color for each pixel as it is drawn.</p>
+<h4>Fitting the maze in memory</h4><p>A full frame would not fit in the FPGA’s memory, so we store only the layout. The screen is split into a 40 × 30 grid of 16 × 16 pixel tiles, with one bit per tile for wall or corridor. The whole maze takes 150 bytes and fits in a single block of RAM.</p>
+<h4>Avoiding screen tearing</h4><p>The renderer copies the player position, timer and game mode once per frame, during vertical blanking. Every pixel in a frame then uses the same game state, even if a new SPI packet arrives partway through.</p>
+<div class="pair"><figure><img src="../assets/microps/maze-renderer.jpg" width="890" height="940" alt="Block diagram of the renderer." loading="lazy"><figcaption>Block diagram of the renderer.</figcaption></figure><figure><img src="../assets/microps/maze-spi.jpg" width="933" height="437" alt="Block diagram of the SPI receiver." loading="lazy"><figcaption>Block diagram of the SPI receiver.</figcaption></figure></div>
+<h3>Testing</h3>
+<p>Self-checking SystemVerilog testbenches covered the two most timing-sensitive parts: the VGA timing and the SPI receiver. We then measured the sync signals on the real hardware with an oscilloscope, and they closely matched the expected values of about 31.4 kHz for hsync and 59.8 Hz for vsync.</p>
+<div class="pair"><figure><img src="../assets/microps/maze-hsync.png" width="800" height="503" alt="Measured hsync period." loading="lazy"><figcaption>Measured hsync period.</figcaption></figure><figure><img src="../assets/microps/maze-vsync.png" width="800" height="503" alt="Measured vsync period." loading="lazy"><figcaption>Measured vsync period.</figcaption></figure></div>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Final-Project" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+</section>
+<section class="psec" id="aes-accelerator">
+<h2>AES Encryption on an FPGA</h2><hr>
+<div class="date">Nov 2026</div><div class="tags"><span>SystemVerilog</span><span>FPGA</span><span>C</span><span>SPI</span></div>
+<p>For this lab I designed hardware for the Advanced Encryption Standard (AES-128) in SystemVerilog. A microcontroller sends the message and key to the FPGA over SPI, and the FPGA does the encryption.</p>
+<figure><img src="../assets/microps/aes-diagram.svg" width="960" height="660" alt="The steps of AES-128 encryption." loading="lazy"><figcaption>The steps of AES-128 encryption.</figcaption></figure>
+<h3>Design</h3>
+<ul>
+<li><b>One module per step:</b> SubBytes, ShiftRows, MixColumns, AddRoundKey and key expansion are separate modules connected in a single datapath.</li>
+<li><b>State machine:</b> an FSM steps through the 10 rounds and skips MixColumns in the last one.</li>
+<li><b>Waiting on memory:</b> the substitution table uses a synchronous read, so the FSM adds a delay state each round to let the lookup finish.</li>
+</ul>
+</section>
+<section class="psec" id="iot-temperature">
+<h2>IoT Temperature Monitor</h2><hr>
+<div class="date">Oct 2026 – Nov 2026</div><div class="tags"><span>C</span><span>STM32</span><span>SPI</span><span>UART</span></div>
+<p>This Microps lab connects a temperature sensor and an LED to the web. From a browser, you can read the temperature, change the sensor’s resolution and turn the LED on or off.</p>
+<figure><img src="../assets/microps/iot-diagram.svg" width="960" height="660" alt="How the web page, Wi-Fi module, microcontroller and sensor connect." loading="lazy"><figcaption>How the web page, Wi-Fi module, microcontroller and sensor connect.</figcaption></figure>
+<h3>How It Works</h3>
+<ul>
+<li>An ESP8266 Wi-Fi module passes each web request to the STM32 microcontroller over UART.</li>
+<li>The microcontroller reads a DS1722 digital temperature sensor over SPI, using drivers I wrote from the hardware documentation.</li>
+<li>Buttons on the page set the sensor’s resolution from 8 to 12 bits and switch the LED.</li>
+<li>The microcontroller sends back an updated page with the latest reading and LED status.</li>
+</ul>
+<h3>Testing</h3>
+<p>I checked the SPI communication with oscilloscope captures of the clock, chip-select and data signals.</p>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab6" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+</section>
+<section class="psec" id="motor-encoder">
+<h2>Motor Speed and Direction Sensor</h2><hr>
+<div class="date">Oct 2026</div><div class="tags"><span>C</span><span>STM32</span><span>Interrupts</span></div>
+<p>For this lab I used interrupts on an STM32 microcontroller to measure the speed and direction of a DC motor from its quadrature encoder.</p>
+<figure><img src="../assets/microps/motor-schematic.png" width="978" height="630" alt="Schematic of the motor and microcontroller circuit." loading="lazy"><figcaption>Schematic of the motor and microcontroller circuit.</figcaption></figure>
+<h3>How It Works</h3>
+<p>The encoder has two sensors, A and B, placed 90 degrees out of phase. Every rising or falling edge on either one triggers an interrupt.</p>
+<ul>
+<li><b>Speed:</b> the program counts pulses over one second and uses the motor’s 408 pulses per rotation to get revolutions per second.</li>
+<li><b>Direction:</b> when an edge arrives, comparing A and B shows which sensor is leading, and so which way the motor is turning.</li>
+</ul>
+<figure><img src="../assets/microps/motor-direction.png" width="1315" height="367" alt="Which signal leads tells you the direction." loading="lazy"><figcaption>Which signal leads tells you the direction.</figcaption></figure>
+<figure><img src="../assets/microps/motor-flowchart.jpg" width="1443" height="1496" alt="Flowchart of the main loop and interrupt handler." loading="lazy"><figcaption>Flowchart of the main loop and interrupt handler.</figcaption></figure>
+<h3>Why Interrupts?</h3>
+<p>Polling can miss edges if it samples more slowly than the encoder changes. Interrupts respond to each edge as it happens, which is what makes the direction measurement work.</p>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab5" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+</section>
+<section class="psec" id="digital-audio">
+<h2>Digital Audio Player</h2><hr>
+<div class="date">Sep 2026</div><div class="tags"><span>C</span><span>STM32</span><span>Timers</span></div>
+<p>For this lab I programmed an STM32 microcontroller to play <i>Für Elise</i>, plus a song of my choice, through a small speaker.</p>
+<figure><img src="../assets/microps/audio-schematic.jpg" width="947" height="823" alt="Schematic of the microcontroller, amplifier and speaker." loading="lazy"><figcaption>Schematic of the microcontroller, amplifier and speaker.</figcaption></figure>
+<h3>How It Works</h3>
+<ul>
+<li><b>Pitch:</b> one hardware timer sets the frequency of each note.</li>
+<li><b>Duration:</b> a second timer runs at 1 kHz, so note lengths can be set directly in milliseconds.</li>
+<li><b>Drivers:</b> I wrote the timer drivers from the registers described in the reference manual.</li>
+<li><b>Sound:</b> an LM386 amplifier drives the 8 Ω speaker.</li>
+</ul>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab4" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+</section>
+<section class="psec" id="keypad-scanner">
+<h2>FPGA Keypad Scanner</h2><hr>
+<div class="date">Aug 2026 – Sep 2026</div><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div>
+<p>This project reads a 4x4 keypad with an FPGA and shows the last two keys pressed on a dual 7-segment display. I built it across two Microps labs, starting with the display and then adding the keypad.</p>
+<figure><img src="../assets/microps/keypad-block.jpg" width="1296" height="874" alt="Block diagram of the top-level module." loading="lazy"><figcaption>Block diagram of the top-level module.</figcaption></figure>
+<h3>How It Works</h3>
+<ul>
+<li><b>Scanning:</b> the FPGA drives one keypad row at a time and reads the columns to find which key is down.</li>
+<li><b>Debouncing:</b> a state machine waits for the signal to settle, so each press registers exactly once and simultaneous presses are ignored.</li>
+<li><b>Display:</b> both digits share one set of pins. Switching between them at 120 Hz makes them look lit at the same time.</li>
+</ul>
+<div class="pair"><figure><img src="../assets/microps/keypad-fsm.jpg" width="908" height="476" alt="Main state machine." loading="lazy"><figcaption>Main state machine.</figcaption></figure><figure><img src="../assets/microps/keypad-debounce.png" width="536" height="471" alt="Debouncing state machine." loading="lazy"><figcaption>Debouncing state machine.</figcaption></figure></div>
+<figure><img src="../assets/microps/keypad-schematic.png" width="914" height="1185" alt="Schematic of the display and keypad circuit." loading="lazy"><figcaption>Schematic of the display and keypad circuit.</figcaption></figure>
+<h3>Testing</h3>
+<p>I verified the design with custom testbenches that simulate switch bounce, long holds and multi-key inputs.</p>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab3" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+</section>
+<section class="psec" id="dev-board">
+<h2>FPGA Development Board</h2><hr>
+<div class="date">Sep 2026</div><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div>
+<p>In the first Microps lab I assembled and tested the development board used for the rest of the course, then wrote my first design for its FPGA.</p>
+<figure><img src="../assets/microps/board-block.jpg" width="1754" height="795" alt="Block diagram of the design." loading="lazy"><figcaption>Block diagram of the design.</figcaption></figure>
+<h3>What It Does</h3>
+<ul>
+<li>Shows the value of four switches as a digit on a 7-segment display.</li>
+<li>Lights LEDs based on simple logic between the switches.</li>
+<li>Blinks an LED at 2.4 Hz by dividing down the FPGA’s 48 MHz internal clock.</li>
+</ul>
+<h3>Testing</h3>
+<p>I wrote a testbench for each module and confirmed the blink rate on an oscilloscope, which read 2.405 Hz.</p>
+<div class="pair"><figure><img src="../assets/microps/board-schematic.jpg" width="944" height="584" alt="Schematic of the 7-segment display circuit." loading="lazy"><figcaption>Schematic of the 7-segment display circuit.</figcaption></figure><figure><img src="../assets/microps/board-frequency.png" width="800" height="503" alt="Oscilloscope reading of the blinking LED." loading="lazy"><figcaption>Oscilloscope reading of the blinking LED.</figcaption></figure></div>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab1" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+</section>
+      </div>
+      <div class="tags ptags"><span>FPGA</span><span>SystemVerilog</span><span>STM32</span><span>C</span></div>
+    </article>
+    <section class="related">
+      <h2 class="sec">More projects</h2>
+      <div class="rgrid">
+<article class="rcard"><a class="rimg" href="auv.html" tabindex="-1" aria-hidden="true"><img src="../assets/auv/auv-cover.jpg" alt="" loading="lazy"></a><div class="date">Aug 2025 – May 2026</div><h3><a href="auv.html">Autonomous Underwater Vehicle</a></h3><div class="tags"><span>Arduino</span><span>MATLAB</span><span>Sensors</span></div><p>An underwater robot that measures depth, temperature and magnetic flux to locate ferromagnetic objects on the ocean floor.</p><a class="more" href="auv.html">View more →</a></article>
+<article class="rcard"><a class="rimg" href="pointview.html" tabindex="-1" aria-hidden="true"><img src="../assets/pointview/pv-cover.png" alt="" loading="lazy"></a><div class="date">Summer 2025</div><h3><a href="pointview.html">PointView</a></h3><div class="tags"><span>Computer Vision</span><span>YOLOv8</span><span>GridTrackNet</span><span>React</span></div><p>A website that automatically trims tennis match recordings, provides point statistics and lets players take notes.</p><a class="more" href="pointview.html">View more →</a></article>
+<article class="rcard"><a class="rimg" href="mobile-lectern.html" tabindex="-1" aria-hidden="true"><img src="../assets/lectern/lectern.jpg" alt="" loading="lazy"></a><div class="date">E4 team project</div><h3><a href="mobile-lectern.html">Mobile Lectern</a></h3><div class="tags"><span>Product Design</span><span>3D Printing</span></div><p>A foldable, 3D-printed lectern that sets up in about three seconds, built for a professor who wants to teach among his students.</p><a class="more" href="mobile-lectern.html">View more →</a></article>
+      </div>
+      <p><a class="more" href="../index.html#projects">All projects →</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <div class="fbar"><span class="fl"><span>© Rebecca Kong</span><a href="../index.html#contact">Contact me</a></span><span>Claremont, California</span></div>
+  </div></footer>
+<script>
+// Land exactly on the linked section once fonts and layout have settled.
+addEventListener("load",()=>document.fonts.ready.then(()=>{const e=location.hash&&document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView({behavior:"instant"})}));
+</script>
+</body>
+</html>

@@ -24,7 +24,7 @@ const tagsOf=p=>(p.tags||"").split(",").map(t=>t.trim()).filter(Boolean);
 // Icon links shown on the home page. Edit the URLs here.
 const SOCIAL=[{label:"LinkedIn",url:"https://www.linkedin.com/in/rebecca-kong-b35383304",svg:'<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>'},{label:"GitHub",url:"https://github.com/rlxkong",svg:'<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>'}];
 const projCard=x=>{const u=PROJECT_PAGES[x.id]||"#project-"+x.id;const t=`<a href="${u}">${esc(x.title)}</a>`;
-  return `<article class="proj" style="cursor:pointer" onclick="if(!event.target.closest('a,button'))location.href='${u}'"><div class="ed"><button class="btn" onclick="editProj('${x.id}')">Edit</button><button class="btn d" onclick="del('projects','${x.id}')">✕</button></div>
+  return `<article class="proj${x.part&&filter==="All"?" part":""}" style="cursor:pointer" onclick="if(!event.target.closest('a,button'))location.href='${u}'"><div class="ed"><button class="btn" onclick="editProj('${x.id}')">Edit</button><button class="btn d" onclick="del('projects','${x.id}')">✕</button></div>
   <div class="cv">${x.img?`<img src="${esc(x.img)}" alt="${esc(x.title)}" loading="lazy"${x.fit?' class="fit"':""}>`:"Cover image"}</div>
   <div><div class="date">${esc(x.dates||fmtDate(x.date))}</div><h3>${t}</h3><div class="tags">${tagsOf(x).map(g=>`<span>${esc(g)}</span>`).join("")}</div><p>${esc(x.desc)}</p>${u?`<a class="more" href="${u}">View more →</a>`:""}</div></article>`};
 function render(){
@@ -108,8 +108,8 @@ function importData(){const j=prompt("Paste your exported site data:");if(!j)ret
 
 
 try{const t=localStorage.getItem(KEY+"-theme");}catch(e){}
-// page routing: #home, #experience, #projects, #microps, #about, #contact
-const VIEWS=["home","experience","projects","microps","about","resume","detail"];
+// page routing: #home, #experience, #projects, #about, #contact
+const VIEWS=["home","experience","projects","about","resume","detail"];
 if(!S.edu)S.edu=[{id:"u1",school:"Your University",degree:"B.S. Your Major",start:"2021",end:"2025"}];
 if(S.skills==null)S.skills="Skill one, Skill two, Skill three";
 function renderResume(){const p=S.profile,r=$("rs");
@@ -182,20 +182,21 @@ if(S.projectEntriesAdded){
 // Projects that have their own page in /projects.
 // To add one: copy projects/project-template.html, add its id + file to PROJECT_PAGES,
 // and add an entry to EXTRA_PROJECTS (it will appear on Home and the Projects page).
-const PROJECT_PAGES={"hammer": "projects/hammer.html", "auv": "projects/auv.html", "pointview": "projects/pointview.html", "bci": "projects/bci.html", "mobile-lectern": "projects/mobile-lectern.html", "maze-game": "projects/maze-game.html", "iot-temperature": "projects/iot-temperature.html", "keypad-scanner": "projects/keypad-scanner.html", "aes-accelerator": "projects/aes-accelerator.html", "motor-encoder": "projects/motor-encoder.html", "digital-audio": "projects/digital-audio.html", "dev-board": "projects/dev-board.html"};
-// Microps (E155) projects. All of them show on the Microps tab, in this order;
-// ones with "main":1 also show on Home and the Projects page.
+const PROJECT_PAGES={"microps": "projects/microps.html", "hammer": "projects/hammer.html", "auv": "projects/auv.html", "pointview": "projects/pointview.html", "bci": "projects/bci.html", "mobile-lectern": "projects/mobile-lectern.html", "maze-game": "projects/microps.html#maze-game", "iot-temperature": "projects/microps.html#iot-temperature", "keypad-scanner": "projects/microps.html#keypad-scanner", "aes-accelerator": "projects/microps.html#aes-accelerator", "motor-encoder": "projects/microps.html#motor-encoder", "digital-audio": "projects/microps.html#digital-audio", "dev-board": "projects/microps.html#dev-board"};
+// Sections of the Microps project page. Each gets its own card on the Projects tab;
+// Home shows only the single Microps card.
 const MICROPS=[
- {"id": "maze-game", "title": "Two-Player Maze Game", "date": "2026-12-01", "dates": "Oct 2026 – Present", "tags": "C, SystemVerilog, FPGA, VGA", "desc": "A two-player maze game that links a microcontroller running the game logic to an FPGA drawing the video.", "body": "", "img": "assets/microps/maze-fpga-top.jpg", "fit": 1, "url": "", "main": 1},
+ {"id": "maze-game", "title": "Two-Player Maze Game", "date": "2026-12-01", "dates": "Oct 2026 – Present", "tags": "C, SystemVerilog, FPGA, VGA", "desc": "A two-player maze game that links a microcontroller running the game logic to an FPGA drawing the video.", "body": "", "img": "assets/microps/maze-fpga-top.jpg", "fit": 1, "url": ""},
  {"id": "aes-accelerator", "title": "AES Encryption on an FPGA", "date": "2026-11-01", "dates": "Nov 2026", "tags": "SystemVerilog, FPGA, C, SPI", "desc": "A hardware design for 128-bit AES encryption, with a microcontroller sending the message and key over SPI.", "body": "", "img": "assets/microps/aes-diagram.svg", "fit": 1, "url": ""},
- {"id": "iot-temperature", "title": "IoT Temperature Monitor", "date": "2026-10-01", "dates": "Oct 2026 – Nov 2026", "tags": "C, STM32, SPI, UART", "desc": "An embedded system for monitoring temperature and controlling an LED remotely from a web page.", "body": "", "img": "assets/microps/iot-diagram.svg", "fit": 1, "url": "", "main": 1},
+ {"id": "iot-temperature", "title": "IoT Temperature Monitor", "date": "2026-10-01", "dates": "Oct 2026 – Nov 2026", "tags": "C, STM32, SPI, UART", "desc": "An embedded system for monitoring temperature and controlling an LED remotely from a web page.", "body": "", "img": "assets/microps/iot-diagram.svg", "fit": 1, "url": ""},
  {"id": "motor-encoder", "title": "Motor Speed and Direction Sensor", "date": "2026-09-31", "dates": "Oct 2026", "tags": "C, STM32, Interrupts", "desc": "A microcontroller program that uses interrupts to measure how fast, and which way, a motor is turning.", "body": "", "img": "assets/microps/motor-schematic.png", "fit": 1, "url": ""},
  {"id": "digital-audio", "title": "Digital Audio Player", "date": "2026-09-30", "dates": "Sep 2026", "tags": "C, STM32, Timers", "desc": "A microcontroller that plays Für Elise through a speaker using hardware timers.", "body": "", "img": "assets/microps/audio-schematic.jpg", "fit": 1, "url": ""},
- {"id": "keypad-scanner", "title": "FPGA Keypad Scanner", "date": "2026-08-01", "dates": "Aug 2026 – Sep 2026", "tags": "SystemVerilog, FPGA", "desc": "An FPGA design that reads a 4x4 keypad and shows the keys on a dual 7-segment display.", "body": "", "img": "assets/microps/keypad-fsm.jpg", "fit": 1, "url": "", "main": 1},
+ {"id": "keypad-scanner", "title": "FPGA Keypad Scanner", "date": "2026-08-01", "dates": "Aug 2026 – Sep 2026", "tags": "SystemVerilog, FPGA", "desc": "An FPGA design that reads a 4x4 keypad and shows the keys on a dual 7-segment display.", "body": "", "img": "assets/microps/keypad-fsm.jpg", "fit": 1, "url": ""},
  {"id": "dev-board", "title": "FPGA Development Board", "date": "2026-07-31", "dates": "Sep 2026", "tags": "SystemVerilog, FPGA", "desc": "Assembling a development board, then programming its FPGA to drive LEDs and a 7-segment display.", "body": "", "img": "assets/microps/board-schematic.jpg", "fit": 1, "url": ""}
 ];
 const EXTRA_PROJECTS=[
- ...MICROPS.filter(p=>p.main),
+ {"id": "microps", "title": "Microps", "date": "2026-12-02", "dates": "Fall 2026", "tags": "FPGA, SystemVerilog, STM32, C", "desc": "Seven projects from Microprocessor Systems at Harvey Mudd, from first FPGA designs to a two-player video game.", "body": "", "img": "assets/microps/maze-schematic.jpg", "fit": 1, "url": ""},
+ ...MICROPS.map(p=>({...p,part:1})),
  {"id": "hammer", "title": "Machinist’s Hammer", "date": "2025-09-01", "dates": "Fall 2025", "tags": "Machining, Manufacturing, GD&T", "desc": "A hammer with an oak handle and a steel head, made from scratch in the machine shop for E4 at Harvey Mudd.", "body": "", "img": "assets/hammer/hammer-diagram.svg", "fit": 1, "url": ""},
  {"id": "auv", "title": "Autonomous Underwater Vehicle", "date": "2025-08-01", "dates": "Aug 2025 – May 2026", "tags": "Arduino, MATLAB, Sensors", "desc": "An underwater robot that measures depth, temperature and magnetic flux to locate ferromagnetic objects on the ocean floor.", "body": "Designed and integrated multi-sensor circuitry for an autonomous underwater vehicle supporting ocean-sampling and environmental monitoring.\nInterfaced six sensor systems, including GPS, IMU, pressure, temperature, motor-current, and magnetometer sensors, with Arduino for onboard data acquisition.\nDeveloped MATLAB code to analyze sensor data for water-current mapping and magnetic-object detection.", "img": "assets/auv/auv-cover.jpg", "url": ""},
  {"id": "pointview", "title": "PointView", "date": "2025-06-01", "dates": "Summer 2025", "tags": "Computer Vision, YOLOv8, GridTrackNet, React", "desc": "A website that automatically trims tennis match recordings, provides point statistics and lets players take notes.", "body": "Built in the Entrepreneurship Studio Program at Harvey Mudd College.\nTrained a customized YOLOv8 object-detection model for tennis footage.\nImplemented the keypoint-to-minicourt mapping that turns raw match footage into a birds-eye view.", "img": "assets/pointview/pv-cover.png", "url": ""},
@@ -205,7 +206,7 @@ const EXTRA_PROJECTS=[
 S.projects=S.projects.filter(x=>x.id!=="laptop-stand");
 EXTRA_PROJECTS.forEach(p=>{const i=S.projects.findIndex(x=>x.id===p.id);if(i<0)S.projects.push(p);else S.projects[i]=p});
 
-const _r=render;render=function(){_r();$("mprojs").innerHTML=MICROPS.map(projCard).join("");if((location.hash||"").startsWith("#project-"))renderDetail()};
+const _r=render;render=function(){_r();if((location.hash||"").startsWith("#project-"))renderDetail()};
 function route2(){let h=(location.hash||"").slice(1),pg=h;
  if(h==="experience")h=pg="resume";
  const toC=h==="contact";if(toC)h=pg="about";

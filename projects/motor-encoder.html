@@ -1,57 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Motor Speed and Direction Sensor | Rebecca Kong</title>
-  <meta name="description" content="A microcontroller program that uses interrupts to measure how fast, and which way, a motor is turning.">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">   
-  <link rel="stylesheet" href="../styles.css">
+  <title>Microps | Rebecca Kong</title>
+  <meta http-equiv="refresh" content="0; url=microps.html#motor-encoder">
+  <script>location.replace("microps.html#motor-encoder");</script>
 </head>
-<body class="postpage">
-  <header>
-    <div class="wrap">
-      <nav>
-        <a class="logo" href="../index.html#home">Rebecca <i>Kong</i></a>
-        <div class="navl"><a class="l" href="../index.html#projects">Projects</a><a class="l on" href="../index.html#microps">Microps</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap">
-    <article class="article">
-      <p class="backlink"><a class="more" href="../index.html#microps">← All Microps projects</a></p>
-      <h1>Motor Speed and Direction Sensor</h1>
-      <p class="byline">Rebecca Kong<span>·</span>Oct 2026<span>·</span>1 min read</p>
-      
-      <div class="pbody">
-<p>For this lab I used interrupts on an STM32 microcontroller to measure the speed and direction of a DC motor from its quadrature encoder.</p>
-<figure><img src="../assets/microps/motor-schematic.png" alt="Schematic of the motor and microcontroller circuit." loading="lazy"><figcaption>Schematic of the motor and microcontroller circuit.</figcaption></figure>
-<h2>How It Works</h2><hr>
-<p>The encoder has two sensors, A and B, placed 90 degrees out of phase. Every rising or falling edge on either one triggers an interrupt.</p>
-<ul>
-<li><b>Speed:</b> the program counts pulses over one second and uses the motor’s 408 pulses per rotation to get revolutions per second.</li>
-<li><b>Direction:</b> when an edge arrives, comparing A and B shows which sensor is leading, and so which way the motor is turning.</li>
-</ul>
-<figure><img src="../assets/microps/motor-direction.png" alt="Which signal leads tells you the direction." loading="lazy"><figcaption>Which signal leads tells you the direction.</figcaption></figure>
-<figure><img src="../assets/microps/motor-flowchart.jpg" alt="Flowchart of the main loop and interrupt handler." loading="lazy"><figcaption>Flowchart of the main loop and interrupt handler.</figcaption></figure>
-<h2>Why Interrupts?</h2><hr>
-<p>Polling can miss edges if it samples more slowly than the encoder changes. Interrupts respond to each edge as it happens, which is what makes the direction measurement work.</p>
-<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab5" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
-      </div>
-      <div class="tags ptags"><span>C</span><span>STM32</span><span>Interrupts</span></div>
-    </article>
-    <section class="related">
-      <h2 class="sec">More Microps projects</h2>
-      <div class="rgrid">
-<article class="rcard"><a class="rimg fit" href="digital-audio.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/audio-schematic.jpg" alt="" loading="lazy"></a><div class="date">Sep 2026</div><h3><a href="digital-audio.html">Digital Audio Player</a></h3><div class="tags"><span>C</span><span>STM32</span><span>Timers</span></div><p>A microcontroller that plays Für Elise through a speaker using hardware timers.</p><a class="more" href="digital-audio.html">View more →</a></article>
-<article class="rcard"><a class="rimg fit" href="keypad-scanner.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/keypad-fsm.jpg" alt="" loading="lazy"></a><div class="date">Aug 2026 – Sep 2026</div><h3><a href="keypad-scanner.html">FPGA Keypad Scanner</a></h3><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div><p>An FPGA design that reads a 4x4 keypad and shows the keys on a dual 7-segment display.</p><a class="more" href="keypad-scanner.html">View more →</a></article>
-<article class="rcard"><a class="rimg fit" href="dev-board.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/board-schematic.jpg" alt="" loading="lazy"></a><div class="date">Sep 2026</div><h3><a href="dev-board.html">FPGA Development Board</a></h3><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div><p>Assembling a development board, then programming its FPGA to drive LEDs and a 7-segment display.</p><a class="more" href="dev-board.html">View more →</a></article>
-      </div>
-      <p><a class="more" href="../index.html#microps">All Microps projects →</a></p>
-    </section>
-  </main>
-  <footer><div class="wrap">
-    <div class="fbar"><span class="fl"><span>© Rebecca Kong</span><a href="../index.html#contact">Contact me</a></span><span>Claremont, California</span></div>
-  </div></footer>
-</body>
+<body><p>This page moved. <a href="microps.html#motor-encoder">Continue</a></p></body>
 </html>
