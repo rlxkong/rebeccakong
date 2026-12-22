@@ -29,15 +29,15 @@
 
 <h2>The Website</h2><hr>
 <p>Users upload a match with a title, match type and notes, then browse their matches sorted by date, type and title. Each match page shows the video next to a rich-text notes editor.</p>
-<figure><img src="../assets/pointview/pv-notes.jpg" alt="The PointView match page: video alongside editable notes." loading="lazy"><figcaption>The PointView match page: video alongside editable notes.</figcaption></figure>
-<div class="pair"><figure><img src="../assets/pointview/pv-upload.jpg" alt="Uploading a match with a note." loading="lazy"><figcaption>Uploading a match with a note.</figcaption></figure><figure><img src="../assets/pointview/pv-matches.jpg" alt="The list of uploaded matches, sortable by date, match type and title." loading="lazy"><figcaption>The list of uploaded matches, sortable by date, match type and title.</figcaption></figure></div>
+<figure><img src="../assets/pointview/pv-match-page.jpg" alt="The PointView match page: editable notes next to the video." loading="lazy"><figcaption>The PointView match page: editable notes next to the video.</figcaption></figure>
+<div class="pair"><figure><img src="../assets/pointview/pv-upload.jpg" alt="Uploading a match video in an early version of the site." loading="lazy"><figcaption>Uploading a match video in an early version of the site.</figcaption></figure><figure><img src="../assets/pointview/pv-matches.jpg" alt="The list of uploaded matches, sortable by date, match type and title." loading="lazy"><figcaption>The list of uploaded matches, sortable by date, match type and title.</figcaption></figure></div>
 
 <h2>Player and Ball Detection</h2><hr>
 <h3>Players</h3>
 <p>Players are detected with a fine-tuned YOLOv8 model and given IDs, so only the people playing the current match are tracked and not line judges or ball kids.</p>
 <h3>The Ball</h3>
 <p>The ball is tracked with GridTrackNet.</p>
-<figure><img src="../assets/pointview/pv-detection.jpg" alt="Detections on a match frame: the players and the ball are marked." loading="lazy"><figcaption>Detections on a match frame: the players and the ball are marked.</figcaption></figure>
+<figure><img src="../assets/pointview/pv-keypoints.jpg" alt="A processed match frame: both players are boxed, and the ball and court keypoints are marked." loading="lazy"><figcaption>A processed match frame: both players are boxed, and the ball and court keypoints are marked.</figcaption></figure>
 <table class="ptable"><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr>
 <tr><td>Ball (GridTrackNet)</td><td>0.913</td><td>0.966</td><td>0.939</td><td>0.953</td></tr>
 <tr><td>Players (YOLOv8)</td><td>0.996</td><td>0.992</td><td>1</td><td>0.996</td></tr></table>
@@ -47,7 +47,7 @@
 
 <h2>Mapping to a Birds-Eye View</h2><hr>
 <p>The user labels keypoints on the court in the video. Those are matched to preset points on a minicourt to compute a homography matrix, which is then applied to the player and ball detections to place them on the minicourt. The ball’s path is interpolated between bounces.</p>
-<div class="pair"><figure><img src="../assets/pointview/pv-keypoints.jpg" alt="Court keypoints labeled on the video." loading="lazy"><figcaption>Court keypoints labeled on the video.</figcaption></figure><figure><img src="../assets/pointview/pv-minicourt.jpg" alt="Players and ball mapped onto the minicourt." loading="lazy"><figcaption>Players and ball mapped onto the minicourt.</figcaption></figure></div>
+<div class="pair"><figure><img src="../assets/pointview/pv-label.jpg" alt="Labeling the court keypoints on the website." loading="lazy"><figcaption>Labeling the court keypoints on the website.</figcaption></figure><figure><img src="../assets/pointview/pv-minicourt.jpg" alt="Court keypoints on the video, with the matching minicourt in the corner." loading="lazy"><figcaption>Court keypoints on the video, with the matching minicourt in the corner.</figcaption></figure></div>
 
 <h2>My Contributions</h2><hr>
 <ul>
