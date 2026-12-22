@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AES Encryption on an FPGA | Rebecca Kong</title>
+  <meta name="description" content="A hardware design for 128-bit AES encryption, with a microcontroller sending the message and key over SPI.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">   
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="postpage">
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="../index.html#home">Rebecca <i>Kong</i></a>
+        <div class="navl"><a class="l" href="../index.html#projects">Projects</a><a class="l on" href="../index.html#microps">Microps</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <article class="article">
+      <p class="backlink"><a class="more" href="../index.html#microps">← All Microps projects</a></p>
+      <h1>AES Encryption on an FPGA</h1>
+      <p class="byline">Rebecca Kong<span>·</span>Nov 2026<span>·</span>1 min read</p>
+      
+      <div class="pbody">
+<p>For this lab I designed hardware for the Advanced Encryption Standard (AES-128) in SystemVerilog. A microcontroller sends the message and key to the FPGA over SPI, and the FPGA does the encryption.</p>
+<figure><img src="../assets/microps/aes-diagram.svg" alt="The steps of AES-128 encryption." loading="lazy"><figcaption>The steps of AES-128 encryption.</figcaption></figure>
+<h2>Design</h2><hr>
+<ul>
+<li><b>One module per step:</b> SubBytes, ShiftRows, MixColumns, AddRoundKey and key expansion are separate modules connected in a single datapath.</li>
+<li><b>State machine:</b> an FSM steps through the 10 rounds and skips MixColumns in the last one.</li>
+<li><b>Waiting on memory:</b> the substitution table uses a synchronous read, so the FSM adds a delay state each round to let the lookup finish.</li>
+</ul>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab7" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+      </div>
+      <div class="tags ptags"><span>SystemVerilog</span><span>FPGA</span><span>C</span><span>SPI</span></div>
+    </article>
+    <section class="related">
+      <h2 class="sec">More Microps projects</h2>
+      <div class="rgrid">
+<article class="rcard"><a class="rimg fit" href="iot-temperature.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/iot-diagram.svg" alt="" loading="lazy"></a><div class="date">Oct 2026 – Nov 2026</div><h3><a href="iot-temperature.html">IoT Temperature Monitor</a></h3><div class="tags"><span>C</span><span>STM32</span><span>SPI</span><span>UART</span></div><p>An embedded system for monitoring temperature and controlling an LED remotely from a web page.</p><a class="more" href="iot-temperature.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="motor-encoder.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/motor-schematic.png" alt="" loading="lazy"></a><div class="date">Oct 2026</div><h3><a href="motor-encoder.html">Motor Speed and Direction Sensor</a></h3><div class="tags"><span>C</span><span>STM32</span><span>Interrupts</span></div><p>A microcontroller program that uses interrupts to measure how fast, and which way, a motor is turning.</p><a class="more" href="motor-encoder.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="digital-audio.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/audio-schematic.jpg" alt="" loading="lazy"></a><div class="date">Sep 2026</div><h3><a href="digital-audio.html">Digital Audio Player</a></h3><div class="tags"><span>C</span><span>STM32</span><span>Timers</span></div><p>A microcontroller that plays Für Elise through a speaker using hardware timers.</p><a class="more" href="digital-audio.html">View more →</a></article>
+      </div>
+      <p><a class="more" href="../index.html#microps">All Microps projects →</a></p>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <div class="fbar"><span class="fl"><span>© Rebecca Kong</span><a href="../index.html#contact">Contact me</a></span><span>Claremont, California</span></div>
+  </div></footer>
+</body>
+</html>

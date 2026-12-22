@@ -13,37 +13,40 @@
     <div class="wrap">
       <nav>
         <a class="logo" href="../index.html#home">Rebecca <i>Kong</i></a>
-        <div class="navl"><a class="l on" href="../index.html#projects">Projects</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
+        <div class="navl"><a class="l" href="../index.html#projects">Projects</a><a class="l on" href="../index.html#microps">Microps</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
       </nav>
     </div>
   </header>
   <main class="wrap">
     <article class="article">
-      <p class="backlink"><a class="more" href="../index.html#projects">← All projects</a></p>
+      <p class="backlink"><a class="more" href="../index.html#microps">← All Microps projects</a></p>
       <h1>IoT Temperature Monitor</h1>
       <p class="byline">Rebecca Kong<span>·</span>Oct 2026 – Nov 2026<span>·</span>1 min read</p>
       
       <div class="pbody">
-<p>An embedded system for monitoring temperature and controlling an LED remotely from a web page.</p>
-
-<h2>What I Did</h2><hr>
+<p>This Microps lab connects a temperature sensor and an LED to the web. From a browser, you can read the temperature, change the sensor’s resolution and turn the LED on or off.</p>
+<figure><img src="../assets/microps/iot-diagram.svg" alt="How the web page, Wi-Fi module, microcontroller and sensor connect." loading="lazy"><figcaption>How the web page, Wi-Fi module, microcontroller and sensor connect.</figcaption></figure>
+<h2>How It Works</h2><hr>
 <ul>
-<li>Developed an embedded IoT system enabling remote temperature monitoring and LED control via a web interface.</li>
-<li>Built custom peripheral drivers from hardware documentation to interface with a digital temperature sensor over SPI.</li>
-<li>Established a UART communication pipeline between the MCU and a Wi-Fi module, linking hardware to the web.</li>
-<li>Validated SPI communication with oscilloscope captures of clock, chip-select, and data signals.</li>
+<li>An ESP8266 Wi-Fi module passes each web request to the STM32 microcontroller over UART.</li>
+<li>The microcontroller reads a DS1722 digital temperature sensor over SPI, using drivers I wrote from the hardware documentation.</li>
+<li>Buttons on the page set the sensor’s resolution from 8 to 12 bits and switch the LED.</li>
+<li>The microcontroller sends back an updated page with the latest reading and LED status.</li>
 </ul>
+<h2>Testing</h2><hr>
+<p>I checked the SPI communication with oscilloscope captures of the clock, chip-select and data signals.</p>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab6" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
       </div>
       <div class="tags ptags"><span>C</span><span>STM32</span><span>SPI</span><span>UART</span></div>
     </article>
     <section class="related">
-      <h2 class="sec">More projects</h2>
+      <h2 class="sec">More Microps projects</h2>
       <div class="rgrid">
-<article class="rcard"><a class="rimg" href="maze-game.html" tabindex="-1" aria-hidden="true">Cover image</a><div class="date">Oct 2026 – Present</div><h3><a href="maze-game.html">Two-Player Maze Game</a></h3><div class="tags"><span>C</span><span>SystemVerilog</span><span>FPGA</span><span>VGA</span></div><p>A two-player maze game that links a microcontroller running the game logic to an FPGA drawing the video.</p><a class="more" href="maze-game.html">View more →</a></article>
-<article class="rcard"><a class="rimg" href="keypad-scanner.html" tabindex="-1" aria-hidden="true">Cover image</a><div class="date">Aug 2026 – Sep 2026</div><h3><a href="keypad-scanner.html">FPGA Keypad Scanner</a></h3><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div><p>An FPGA design that reads a 4x4 keypad and shows the keys on a dual 7-segment display.</p><a class="more" href="keypad-scanner.html">View more →</a></article>
-<article class="rcard"><a class="rimg" href="auv.html" tabindex="-1" aria-hidden="true"><img src="../assets/auv/auv-cover.jpg" alt="" loading="lazy"></a><div class="date">Aug 2025 – May 2026</div><h3><a href="auv.html">Autonomous Underwater Vehicle</a></h3><div class="tags"><span>Arduino</span><span>MATLAB</span><span>Sensors</span></div><p>An underwater robot that measures depth, temperature and magnetic flux to locate ferromagnetic objects on the ocean floor.</p><a class="more" href="auv.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="motor-encoder.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/motor-schematic.png" alt="" loading="lazy"></a><div class="date">Oct 2026</div><h3><a href="motor-encoder.html">Motor Speed and Direction Sensor</a></h3><div class="tags"><span>C</span><span>STM32</span><span>Interrupts</span></div><p>A microcontroller program that uses interrupts to measure how fast, and which way, a motor is turning.</p><a class="more" href="motor-encoder.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="digital-audio.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/audio-schematic.jpg" alt="" loading="lazy"></a><div class="date">Sep 2026</div><h3><a href="digital-audio.html">Digital Audio Player</a></h3><div class="tags"><span>C</span><span>STM32</span><span>Timers</span></div><p>A microcontroller that plays Für Elise through a speaker using hardware timers.</p><a class="more" href="digital-audio.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="keypad-scanner.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/keypad-fsm.jpg" alt="" loading="lazy"></a><div class="date">Aug 2026 – Sep 2026</div><h3><a href="keypad-scanner.html">FPGA Keypad Scanner</a></h3><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div><p>An FPGA design that reads a 4x4 keypad and shows the keys on a dual 7-segment display.</p><a class="more" href="keypad-scanner.html">View more →</a></article>
       </div>
-      <p><a class="more" href="../index.html#projects">All projects →</a></p>
+      <p><a class="more" href="../index.html#microps">All Microps projects →</a></p>
     </section>
   </main>
   <footer><div class="wrap">

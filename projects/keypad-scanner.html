@@ -13,36 +13,41 @@
     <div class="wrap">
       <nav>
         <a class="logo" href="../index.html#home">Rebecca <i>Kong</i></a>
-        <div class="navl"><a class="l on" href="../index.html#projects">Projects</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
+        <div class="navl"><a class="l" href="../index.html#projects">Projects</a><a class="l on" href="../index.html#microps">Microps</a><a class="l" href="../index.html#resume">Resume</a><a class="l" href="../index.html#about">About</a><a class="l" href="../index.html#contact">Contact</a></div>
       </nav>
     </div>
   </header>
   <main class="wrap">
     <article class="article">
-      <p class="backlink"><a class="more" href="../index.html#projects">← All projects</a></p>
+      <p class="backlink"><a class="more" href="../index.html#microps">← All Microps projects</a></p>
       <h1>FPGA Keypad Scanner</h1>
       <p class="byline">Rebecca Kong<span>·</span>Aug 2026 – Sep 2026<span>·</span>1 min read</p>
       
       <div class="pbody">
-<p>An FPGA design that reads a 4x4 keypad and shows the keys on a dual 7-segment display.</p>
-
-<h2>What I Did</h2><hr>
+<p>This project reads a 4x4 keypad with an FPGA and shows the last two keys pressed on a dual 7-segment display. I built it across two Microps labs, starting with the display and then adding the keypad.</p>
+<figure><img src="../assets/microps/keypad-block.jpg" alt="Block diagram of the top-level module." loading="lazy"><figcaption>Block diagram of the top-level module.</figcaption></figure>
+<h2>How It Works</h2><hr>
 <ul>
-<li>Designed an FPGA keypad scanner in SystemVerilog to read a 4x4 matrix keypad and drive a dual 7-segment display.</li>
-<li>Implemented an FSM with switch debouncing so each key press registered exactly once, ignoring simultaneous presses.</li>
-<li>Verified the design with custom testbenches simulating switch bounce, long holds, and multi-key inputs.</li>
+<li><b>Scanning:</b> the FPGA drives one keypad row at a time and reads the columns to find which key is down.</li>
+<li><b>Debouncing:</b> a state machine waits for the signal to settle, so each press registers exactly once and simultaneous presses are ignored.</li>
+<li><b>Display:</b> both digits share one set of pins. Switching between them at 120 Hz makes them look lit at the same time.</li>
 </ul>
+<div class="pair"><figure><img src="../assets/microps/keypad-fsm.jpg" alt="Main state machine." loading="lazy"><figcaption>Main state machine.</figcaption></figure><figure><img src="../assets/microps/keypad-debounce.png" alt="Debouncing state machine." loading="lazy"><figcaption>Debouncing state machine.</figcaption></figure></div>
+<figure><img src="../assets/microps/keypad-schematic.png" alt="Schematic of the display and keypad circuit." loading="lazy"><figcaption>Schematic of the display and keypad circuit.</figcaption></figure>
+<h2>Testing</h2><hr>
+<p>I verified the design with custom testbenches that simulate switch bounce, long holds and multi-key inputs.</p>
+<p><a class="btn p" href="https://github.com/rlxkong/E155-Lab3" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
       </div>
       <div class="tags ptags"><span>SystemVerilog</span><span>FPGA</span></div>
     </article>
     <section class="related">
-      <h2 class="sec">More projects</h2>
+      <h2 class="sec">More Microps projects</h2>
       <div class="rgrid">
-<article class="rcard"><a class="rimg" href="maze-game.html" tabindex="-1" aria-hidden="true">Cover image</a><div class="date">Oct 2026 – Present</div><h3><a href="maze-game.html">Two-Player Maze Game</a></h3><div class="tags"><span>C</span><span>SystemVerilog</span><span>FPGA</span><span>VGA</span></div><p>A two-player maze game that links a microcontroller running the game logic to an FPGA drawing the video.</p><a class="more" href="maze-game.html">View more →</a></article>
-<article class="rcard"><a class="rimg" href="iot-temperature.html" tabindex="-1" aria-hidden="true">Cover image</a><div class="date">Oct 2026 – Nov 2026</div><h3><a href="iot-temperature.html">IoT Temperature Monitor</a></h3><div class="tags"><span>C</span><span>STM32</span><span>SPI</span><span>UART</span></div><p>An embedded system for monitoring temperature and controlling an LED remotely from a web page.</p><a class="more" href="iot-temperature.html">View more →</a></article>
-<article class="rcard"><a class="rimg" href="auv.html" tabindex="-1" aria-hidden="true"><img src="../assets/auv/auv-cover.jpg" alt="" loading="lazy"></a><div class="date">Aug 2025 – May 2026</div><h3><a href="auv.html">Autonomous Underwater Vehicle</a></h3><div class="tags"><span>Arduino</span><span>MATLAB</span><span>Sensors</span></div><p>An underwater robot that measures depth, temperature and magnetic flux to locate ferromagnetic objects on the ocean floor.</p><a class="more" href="auv.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="dev-board.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/board-schematic.jpg" alt="" loading="lazy"></a><div class="date">Sep 2026</div><h3><a href="dev-board.html">FPGA Development Board</a></h3><div class="tags"><span>SystemVerilog</span><span>FPGA</span></div><p>Assembling a development board, then programming its FPGA to drive LEDs and a 7-segment display.</p><a class="more" href="dev-board.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="maze-game.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/maze-fpga-top.jpg" alt="" loading="lazy"></a><div class="date">Oct 2026 – Present</div><h3><a href="maze-game.html">Two-Player Maze Game</a></h3><div class="tags"><span>C</span><span>SystemVerilog</span><span>FPGA</span><span>VGA</span></div><p>A two-player maze game that links a microcontroller running the game logic to an FPGA drawing the video.</p><a class="more" href="maze-game.html">View more →</a></article>
+<article class="rcard"><a class="rimg fit" href="aes-accelerator.html" tabindex="-1" aria-hidden="true"><img src="../assets/microps/aes-diagram.svg" alt="" loading="lazy"></a><div class="date">Nov 2026</div><h3><a href="aes-accelerator.html">AES Encryption on an FPGA</a></h3><div class="tags"><span>SystemVerilog</span><span>FPGA</span><span>C</span><span>SPI</span></div><p>A hardware design for 128-bit AES encryption, with a microcontroller sending the message and key over SPI.</p><a class="more" href="aes-accelerator.html">View more →</a></article>
       </div>
-      <p><a class="more" href="../index.html#projects">All projects →</a></p>
+      <p><a class="more" href="../index.html#microps">All Microps projects →</a></p>
     </section>
   </main>
   <footer><div class="wrap">
