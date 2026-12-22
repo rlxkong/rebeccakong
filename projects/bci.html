@@ -6,7 +6,7 @@
   <title>BCI Wireless Headstage | Rebecca Kong</title>
   <meta name="description" content="An industry-sponsored project with Blackrock Neurotech to deliver a wireless data transmission device for a brain-computer interface (BCI).">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">   
-  <link rel="stylesheet" href="../styles.css?v=0240a659">
+  <link rel="stylesheet" href="../styles.css?v=7feb8a56">
 </head>
 <body class="postpage">
   <header>
@@ -21,20 +21,30 @@
     <article class="article">
       <p class="backlink"><a class="more" href="../index.html#projects">← All projects</a></p>
       <h1>BCI Wireless Headstage</h1>
-      <p class="byline">Rebecca Kong<span>·</span>Aug 2026 – Dec 2026<span>·</span>1 min read</p>
+      <p class="byline">Rebecca Kong<span>·</span>Aug 2026 – Dec 2026<span>·</span>2 min read</p>
+      <div style="margin:-14px 0 34px;padding-left:16px;border-left:3px solid var(--blush);font-size:15.5px;line-height:1.7;color:#5a3f66"><b>Team of 8:</b> Rebecca Kong, Broderick Bownds, Sophie Qiu, Carlos Ojeda de Silva, Connor Jones, Isabella Vera, Morgan Pulling, Sebastian Heredia<br><b>Advisor:</b> Devon Donahue</div>
       
       <div class="pbody">
-<p>This was an industry-sponsored project with Blackrock Neurotech to deliver a wireless data transmission device for a brain-computer interface (BCI).</p>
-
+<p>This industry-sponsored Clinic project at Harvey Mudd College was completed with Blackrock Neurotech. Our team of eight developed a prototype wireless data link between a brain-computer interface (BCI) headstage and a host computer, using commercially available development hardware.</p>
 <figure><img src="../assets/bci/bench-setup.jpg" alt="An ESP32 board on a breadboard, wired to a power profiler and a laptop." loading="lazy"><figcaption>Bench setup for measuring the power use of an ESP32 board with a Nordic Power Profiler Kit II. The laptop screen is covered for confidentiality.</figcaption></figure>
 
-<h2>What I Worked On</h2><hr>
-<ul>
-<li>Designed and implemented a low power, high data transfer rate wireless device for collecting brain signal data for training purposes.</li>
-<li>Profiled data throughput with different ESP32 microcontrollers to integrate the wireless connection for the data transmission process.</li>
-</ul>
+<h2>Objective</h2><hr>
+<p>The objective was to achieve reliable, sustained data transfer over Wi-Fi while minimizing power consumption. These requirements compete: keeping the radio active supports higher throughput, but the radio is also one of the largest power demands in a wireless embedded system.</p>
+
+<h2>Technical Contributions</h2><hr>
+<p>My work focused on the wireless subsystem. Most of the Wi-Fi development and testing was carried out jointly with my teammate Sebastian Heredia.</p>
+<h3>Wireless communication</h3>
+<p>We developed ESP32 firmware using the ESP-IDF framework to connect to a Wi-Fi network and stream data to a host computer. We evaluated both UDP and TCP, which differ in how they trade protocol overhead for guaranteed delivery.</p>
+<h3>Power optimization</h3>
+<p>We implemented burst transmission, in which data is buffered in memory and sent in short intervals rather than continuously. This allows the radio to enter a low-power state between transmissions. We also evaluated the effect of Wi-Fi power-save modes, transmit power and processor clock speed on overall consumption.</p>
+<h3>Measurement and validation</h3>
+<p>We used a Nordic Power Profiler Kit II to record current draw over time and compare firmware configurations. Python scripts on the host computer received the transmitted data and checked its integrity, so that each reduction in power could be weighed against its effect on reliability.</p>
+
+<h2>Outcomes</h2><hr>
+<p>The project provided experience in embedded firmware development, network protocols and power profiling within a multidisciplinary engineering team. It also demonstrated the importance of evaluating power and data integrity together, as a configuration that reduces consumption is only useful if the system continues to deliver complete data.</p>
+<p style="font-size:15px;color:var(--vio)">This page provides a general overview. Specific technical details and results have been omitted for confidentiality.</p>
       </div>
-      <div class="tags ptags"><span>ESP32</span><span>Embedded Systems</span><span>Wireless</span></div>
+      <div class="tags ptags"><span>ESP32</span><span>Embedded Systems</span><span>Wireless</span><span>ESP-IDF</span><span>Python</span></div>
     </article>
     <section class="related">
       <h2 class="sec">More projects</h2>
