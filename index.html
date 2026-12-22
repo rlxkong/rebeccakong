@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=dabb06c3">
+<link rel="stylesheet" href="styles.css?v=6dee5807">
 </head>
 <body>
 <header id="hdr"><div class="wrap"><nav>
@@ -22,6 +22,7 @@
  <div class="wrap"><div class="stage" id="collage">
   <!-- Each <figure class="cut"> is one photo slot. To add a photo, put a cut-out PNG
        (transparent background) in assets/collage/ and set it as the img src.
+       For a normal photo, use class "cut photo" and put the img inside .in instead.
        left/top/right/bottom = position, --w = width, --ar = width/height, --r = rotation. -->
   <figure class="cut" style="left:40px;top:40px;--w:128px;--ar:.8;--r:-10deg"><div class="paper"></div><div class="in"><figcaption>racket + ball</figcaption></div><img src="" alt=""></figure>
 
@@ -29,13 +30,22 @@
 
   <figure class="cut" style="right:268px;top:26px;--w:96px;--ar:.82;--r:-8deg"><div class="paper"></div><div class="in"><figcaption>trophy</figcaption></div><img src="" alt=""></figure>
 
-  <figure class="cut" style="right:28px;top:68px;--w:204px;--ar:1.9;--r:7deg"><div class="paper"></div><div class="in"><figcaption>the AUV</figcaption></div><img src="" alt=""></figure>
+  <figure class="cut photo" style="right:28px;top:68px;--w:204px;--ar:1.9;--r:7deg"><div class="paper"></div><div class="in"><img src="assets/collage/auv.jpg" alt="Autonomous underwater vehicle"></div></figure>
 
   <figure class="cut" style="left:22px;top:300px;--w:176px;--ar:1.42;--r:6deg"><div class="paper"></div><div class="in"><figcaption>ESP32 board</figcaption></div><img src="" alt=""></figure>
 
-  <figure class="cut" style="right:40px;top:318px;--w:152px;--ar:1.15;--r:-5deg"><div class="paper"></div><div class="in"><figcaption>screenshot</figcaption></div><img src="" alt=""></figure>
+  <figure class="cut photo" style="right:40px;top:318px;--w:152px;--ar:1.15;--r:-5deg"><div class="paper"></div><div class="in"><img src="assets/collage/pointview.jpg" alt="PointView tennis tracking"></div></figure>
 
   <figure class="cut dm" style="left:330px;top:585px;--w:112px;--ar:1.3;--r:-6deg"><div class="paper"></div><div class="in"><figcaption>BCI hardware</figcaption></div><img src="" alt=""></figure>
+
+  <figure class="cut photo wd" style="left:calc(50% - 44px);top:14px;--w:92px;--ar:.8;--r:5deg"><div class="paper"></div><div class="in"><img src="assets/collage/lectern.jpg" alt="Foldable lectern"></div></figure>
+  <figure class="cut photo wd" style="left:196px;top:196px;--w:84px;--ar:1;--r:-7deg"><div class="paper"></div><div class="in"><img src="assets/collage/lectern-folded.jpg" alt="Folded lectern"></div></figure>
+  <figure class="cut photo wd" style="right:190px;top:200px;--w:88px;--ar:1;--r:6deg"><div class="paper"></div><div class="in"><img src="assets/collage/auv-sketch.jpg" alt="Sketch of the underwater vehicle"></div></figure>
+  <figure class="cut photo m1" style="left:56px;top:492px;--w:138px;--ar:1.3;--r:-8deg"><div class="paper"></div><div class="in"><img src="assets/hammer/hammer-diagram.svg" alt="Drawing of a machinist hammer"></div></figure>
+  <figure class="cut photo wd" style="left:216px;top:452px;--w:104px;--ar:1.4;--r:5deg"><div class="paper"></div><div class="in"><img src="assets/collage/minicourt.jpg" alt="Bird’s-eye court view from PointView"></div></figure>
+  <figure class="cut photo wd" style="left:calc(50% - 40px);top:556px;--w:156px;--ar:1.69;--r:4deg"><div class="paper"></div><div class="in"><img src="assets/collage/keypad-fsm.jpg" alt="Keypad state machine sketch"></div></figure>
+  <figure class="cut photo wd" style="right:236px;top:510px;--w:124px;--ar:1.15;--r:-6deg"><div class="paper"></div><div class="in"><img src="assets/collage/audio.jpg" alt="Speaker circuit sketch"></div></figure>
+  <figure class="cut photo m2" style="right:54px;top:506px;--w:150px;--ar:1.58;--r:6deg"><div class="paper"></div><div class="in"><img src="assets/collage/scope.jpg" alt="Oscilloscope reading"></div></figure>
 
   <div class="hello">
    <div class="hi">hi there, I'm</div>
@@ -103,6 +113,7 @@
  document.querySelectorAll(".cut").forEach(c=>{
   const f=c.classList.contains("round")?round:rect;
   c.querySelector(".paper").style.clipPath=f();c.querySelector(".in").style.clipPath=f();
+  if(c.classList.contains("photo"))return; // photo already sits inside the paper frame
   const img=c.querySelector("img");
   if(img&&img.getAttribute("src"))c.classList.add("has-img");else if(img)img.remove()});
  })();

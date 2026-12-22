@@ -70,6 +70,9 @@ nav a.l.on{color:var(--aub);box-shadow:inset 0 -2px 0 var(--mari)}
 /* once a real cut-out PNG is added (transparent background, white edge baked in) */
 .cut.has-img .paper,.cut.has-img .in{display:none}
 .cut img{display:block;width:100%;height:100%;object-fit:contain}
+/* normal photo inside the torn-paper frame */
+.cut.photo .in{background:#fff}.cut.photo .in::before{display:none}
+.cut.photo .in img{position:absolute;inset:0;object-fit:cover}
 .cap{position:absolute;z-index:3;font:600 21px/1 var(--hand);color:var(--vio);white-space:nowrap;transform:rotate(var(--r,0deg))}
 
 /* ---------- intro strip under the collage ---------- */
@@ -114,7 +117,6 @@ body.sub .seeall{display:none}
 .card h3{grid-column:2;margin:0;font:700 19px/1.35 var(--sans)}
 .card .co{grid-column:2;color:var(--rasp);font-weight:600;font-size:15.5px}
 .card p{grid-column:2;margin:8px 0 0;color:#5a3f66;font-size:16px;max-width:60ch}
-.card.now h3::after{content:"now";margin-left:10px;font:700 11.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--blush);color:var(--aub);padding:4px 8px;vertical-align:3px}
 
 /* projects: taped photos */
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
@@ -246,6 +248,8 @@ body.editing .ed2{display:flex}
 .plinks{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
 
 /* ---------- responsive ---------- */
+@media(max-width:1020px){.cut.wd{display:none}}
+@media(min-width:701px) and (max-width:1020px){.cut:nth-of-type(3){display:none}.cut:nth-of-type(5){left:-8px!important;top:378px!important;--w:112px!important}.cut:nth-of-type(6){right:-6px!important;top:378px!important;--w:108px!important}}
 @media(max-width:900px){
   .intro{grid-template-columns:200px 1fr;gap:40px}
   .intro .hl{grid-column:1/-1}
@@ -268,6 +272,9 @@ body.editing .ed2{display:flex}
   .cut:nth-of-type(4){right:2%!important;top:96px!important;--w:30%!important}
   .cut:nth-of-type(5){left:31%!important;top:610px!important;--w:36%!important}
   .cut:nth-of-type(6){display:none}
+  .cut.m1{left:4%!important;top:560px!important;--w:27%!important}
+  .cut.m2{right:3%!important;top:570px!important;--w:29%!important}
+  .cut:nth-of-type(5){top:636px!important}
   .hello p{font-size:17px}
   .intro{grid-template-columns:1fr;gap:32px;padding-top:64px}
   .polaroid{max-width:220px}
