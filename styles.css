@@ -125,6 +125,8 @@ body.sub .seeall{display:none}
 .chip.on{background:var(--aub);color:#fff}
 #projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 48px}
 #projs .empty{grid-column:1/-1}
+/* home page shows at most four projects; the Projects page shows them all */
+body:not(.sub) #projs .proj:nth-child(n+5){display:none}
 .proj{position:relative;display:flex;flex-direction:column;cursor:pointer}
 .cv{position:relative;aspect-ratio:16/11;background:#fff;padding:10px;box-shadow:0 8px 22px rgba(47,4,63,.12);margin-bottom:24px;transform:rotate(-1.2deg);transition:transform .3s}
 .proj:nth-child(even) .cv{transform:rotate(1.2deg)}
