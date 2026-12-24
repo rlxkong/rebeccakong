@@ -378,20 +378,45 @@ body.editing .ed2{display:flex}
 
 /* =========================================================
    THE ROOM (top of the About page, drawn by room.js)
-   Only the radio and Mango are clickable.
+   The radio, the camera and Mango are clickable.
    ========================================================= */
 .room{position:relative;width:100%;height:clamp(420px,72vh,780px);overflow:hidden;background:#f6e2e7}
 .room canvas{display:block;width:100%;height:100%;touch-action:manipulation}
 .room canvas:focus-visible{outline:3px solid var(--rasp);outline-offset:-3px}
-.room .hud{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 16px;pointer-events:none}
+.room .hud{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 16px 16px;pointer-events:none}
 .room .hud>*{pointer-events:auto}
-.room .hint{font:600 21px/1 var(--hand);color:#fff;text-shadow:0 1px 3px rgba(47,4,63,.45)}
 .room .seg{display:inline-flex;padding:3px;background:rgba(255,255,255,.92)}
 .room .seg button{border:0;background:none;color:var(--vio);padding:6px 11px;font:700 13px var(--sans)}
 .room .seg button.on{background:var(--aub);color:#fff}
 body.sub #about.view{padding-top:0}
 #about>.wrap{padding-top:64px}
-@media(max-width:640px){.room{height:auto;aspect-ratio:10/7.4}.room .hint{display:none}}
+@media(max-width:640px){.room{height:auto;aspect-ratio:10/7.4}}
+
+/* the little camera that opens from the room */
+#cam{width:min(780px,94vw);max-height:none;padding:22px 0 0;background:none;box-shadow:none;overflow:visible}
+#cam::backdrop{background:rgba(47,4,63,.55)}
+.cambody{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:20px;padding:22px;border-radius:30px;background:linear-gradient(#332e3b 0 34px,#1f1c24 34px);box-shadow:0 24px 60px rgba(20,2,28,.45)}
+.cambody button{cursor:pointer;padding:0;border:0}
+.cambody button:focus-visible{outline:3px solid #f4a6c0;outline-offset:3px}
+.camshut{position:absolute;right:52px;top:-15px;width:68px;height:16px;border-radius:9px 9px 0 0;background:#f4a6c0}
+.camshut::before{content:"";position:absolute;inset:-14px -10px -8px}
+.camshut:active{transform:translateY(5px)}
+.camlcd{position:relative;aspect-ratio:3/2;background:#0d0b10;border-radius:10px;overflow:hidden;border:3px solid #0d0b10}
+.camlcd img{width:100%;height:100%;object-fit:contain;display:block}
+.camnum{position:absolute;left:10px;bottom:10px;padding:5px 9px;border-radius:4px;background:rgba(13,11,16,.65);color:#fff;font:700 13px/1 var(--sans);font-variant-numeric:tabular-nums}
+.camlcd::after{content:"";position:absolute;inset:0;background:#0d0b10;opacity:0;pointer-events:none}
+.camlcd.snap::after{animation:snap .32s ease-out}
+@keyframes snap{0%,35%{opacity:1}100%{opacity:0}}
+.camctl{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0 6px}
+.camx{align-self:flex-end;width:40px;height:40px;border-radius:50%;background:#453e50;color:#fff;font:700 15px/1 var(--sans)}
+.campad{display:flex;justify-content:space-between;width:124px;height:124px;border-radius:50%;background:radial-gradient(circle,#1f1c24 0 27px,#453e50 28px)}
+.campad button{width:46px;background:none;color:#fff;font:400 34px/1 var(--sans)}
+.camled{width:8px;height:8px;border-radius:50%;background:#7fdc8a}
+@media(max-width:640px){
+  .cambody{grid-template-columns:1fr;gap:14px;padding:18px;border-radius:24px}
+  .camctl{flex-direction:row-reverse;padding:0}.camx{align-self:center}
+  .campad{width:112px;height:112px}
+}
 
 /* =========================================================
    PROJECT PAGES (projects/*.html)

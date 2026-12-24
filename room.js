@@ -1,12 +1,11 @@
 /*
  * room.js
- * The interactive room at the top of the home page.
- *
  * The interactive room at the top of the About page.
  *
  * What you can click:
  *   - Radio       -> plays / pauses a soft lo-fi loop
  *   - Mango       -> she flaps and says "squawk!"
+ *   - Camera      -> opens a little camera showing the Photography photos
  *
  * How it works:
  *   The whole room is drawn on one <canvas> (#roomCv) inside #room.
@@ -27,23 +26,24 @@
      Settings you might want to change
      ============================================================ */
 
-  // The four projects shown as labelled books on the shelf.
-  const PROJECT_BOOKS = {
-    "auv":            { name: "AUV",       color: "#9fd3f0" },
-    "pointview":      { name: "PointView", color: "#c9b6f2" },
-    "bci":            { name: "BCI",       color: "#a8e0c8" },
-    "mobile-lectern": { name: "Lectern",   color: "#f6d98a" },
+  // The four bigger books on the shelf. To personalize one, type a title between
+  // the quotes (about 11 letters fit). Leave it as "" for a blank spine.
+  const MY_BOOKS = {
+    "book1": { name: "", color: "#9fd3f0" },   // top shelf, blue
+    "book2": { name: "", color: "#c9b6f2" },   // top shelf, purple
+    "book3": { name: "", color: "#a8e0c8" },   // middle shelf, green
+    "book4": { name: "", color: "#f6d98a" },   // bottom shelf, yellow
   };
 
   // What sits on each shelf, left to right (top shelf first).
   //   "d"      = a plain decorative book
   //   "stack"  = a small pile of books lying flat
   //   "globe"  = a little globe
-  //   anything else = a project book from PROJECT_BOOKS
+  //   anything else = one of MY_BOOKS
   const SHELVES = [
-    ["d", "d", "auv", "d", "d", "pointview", "d", "d", "d"],
-    ["d", "bci", "d", "d", "d", "stack"],
-    ["d", "d", "mobile-lectern", "d", "globe"],
+    ["d", "d", "book1", "d", "d", "book2", "d", "d", "d"],
+    ["d", "book3", "d", "d", "d", "stack"],
+    ["d", "d", "book4", "d", "globe"],
   ];
 
   const DECO_BOOK_COLORS = ["#ece6f5", "#f7c1a1", "#a8d8ea", "#e9e2f3", "#f4a6c0", "#a8e0c8", "#f6d98a", "#d9cfe8"];
@@ -52,6 +52,7 @@
   const CLICK_AREAS = [
     { id: "mango",  x: 490, y: 362, w: 66,  h: 72,  label: "Mango" },
     { id: "radio",  x: 318, y: 266, w: 100, h: 94,  label: "Radio" },
+    { id: "camera", x: 420, y: 312, w: 54,  h: 48,  label: "Camera · See Photos" },
   ];
 
 
@@ -105,7 +106,7 @@
      ============================================================ */
 
   const random = seededRandom(11);
-  const books = [];   // every book on the shelf: { x, y, w, h, color, projectId?, lift }
+  const books = [];   // every book on the shelf: { x, y, w, h, color, bookId?, lift }
   const props = [];   // the book stack and the globe
 
   SHELVES.forEach(function (items, shelfIndex) {
@@ -128,7 +129,7 @@
       } else {
         const w = 27;
         const h = 92 + random() * 6;
-        books.push({ x, y: shelfBottom - h, w, h, color: PROJECT_BOOKS[item].color, projectId: item, lift: 0 });
+        books.push({ x, y: shelfBottom - h, w, h, color: MY_BOOKS[item].color, bookId: item, lift: 0 });
         x += w + 2;
       }
     }
@@ -201,6 +202,15 @@
     return CLICK_AREAS.find(a => x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h) || null;
   }
 
+  // The camera is small, so taps just beside it count too.
+  function isCameraTap(event) {
+    const [screenX, screenY] = pointerPosition(event);
+    const area = clickAreaAt(screenX, screenY);
+    if (area) return area.id === "camera";
+    const [x, y] = screenToRoom(screenX, screenY);
+    return x >= 416 && x <= 488 && y >= 296 && y <= 372;
+  }
+
   function pointerPosition(event) {
     const rect = canvas.getBoundingClientRect();
     return [event.clientX - rect.left, event.clientY - rect.top];
@@ -229,8 +239,14 @@
     handleClick(hovered);
   });
 
-  // Keyboard users: Enter or Space on the room plays / pauses the radio.
+  // The camera opens on "click" (not "pointerdown") so the same tap can't also close it.
+  canvas.addEventListener("click", function (event) {
+    if (isCameraTap(event)) openCamera();
+  });
+
+  // Keyboard users: C opens the camera, and Enter or Space on the room plays / pauses the radio.
   canvas.addEventListener("keydown", function (event) {
+    if (event.key.toLowerCase() === "c" && !event.ctrlKey && !event.metaKey && !event.altKey) openCamera();
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       musicPlaying ? stopMusic() : startMusic();
@@ -517,7 +533,7 @@
       c.fillRect(book.x + 2, y + 8, book.w - 4, 2);
       c.fillRect(book.x + 2, y + book.h - 12, book.w - 4, 2);
 
-      if (book.projectId) {
+      if (book.bookId) {
         c.save();
         c.translate(book.x + book.w / 2, y + book.h / 2);
         c.rotate(-Math.PI / 2);
@@ -525,7 +541,7 @@
         c.font = '400 14px "DM Serif Display", Georgia, serif';
         c.textAlign = "center";
         c.textBaseline = "middle";
-        c.fillText(PROJECT_BOOKS[book.projectId].name, 0, 1);
+        c.fillText(MY_BOOKS[book.bookId].name, 0, 1);
         c.restore();
       }
     }
@@ -1154,6 +1170,54 @@
 
 
   /* ============================================================
+     The little camera (the #cam pop-up in index.html).
+     Its photos come from the Photography gallery further down the page.
+     ============================================================ */
+
+  const cam = document.getElementById("cam");
+  const camPhoto = cam.querySelector(".camlcd img");
+  const camCount = cam.querySelector(".camnum");
+  const camScreen = cam.querySelector(".camlcd");
+  const galleryPhotos = [...document.querySelectorAll("#gal .gview img")];
+  let photoIndex = 0;
+
+  function showPhoto(index) {
+    photoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    const photo = galleryPhotos[photoIndex];
+    camPhoto.src = photo.getAttribute("src");
+    camPhoto.alt = photo.alt;
+    camCount.textContent = (photoIndex + 1) + " / " + galleryPhotos.length;
+  }
+
+  function openCamera() {
+    if (cam.open || !galleryPhotos.length) return;
+    hovered = null;
+    showPhoto(photoIndex);
+    cam.showModal();
+  }
+
+  // The shutter blinks the screen, then shows a different photo at random.
+  function pressShutter() {
+    const step = 1 + Math.floor(Math.random() * (galleryPhotos.length - 1));
+    camScreen.classList.remove("snap");
+    void camScreen.offsetWidth;   // restarts the blink
+    camScreen.classList.add("snap");
+    showPhoto(photoIndex + step);
+  }
+
+  cam.querySelector(".camprev").addEventListener("click", () => showPhoto(photoIndex - 1));
+  cam.querySelector(".camnext").addEventListener("click", () => showPhoto(photoIndex + 1));
+  cam.querySelector(".camshut").addEventListener("click", pressShutter);
+  cam.querySelector(".camx").addEventListener("click", () => cam.close());
+  cam.addEventListener("click", event => { if (event.target === cam) cam.close(); });
+  cam.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowLeft") showPhoto(photoIndex - 1);
+    if (event.key === "ArrowRight") showPhoto(photoIndex + 1);
+  });
+  addEventListener("hashchange", () => cam.close());
+
+
+  /* ============================================================
      One frame
      ============================================================ */
 
@@ -1166,7 +1230,7 @@
     // Books lift smoothly while the shelf is hovered.
     const shelfHovered = hovered && hovered.id === "shelf";
     for (const book of books) {
-      if (!book.projectId) continue;
+      if (!book.bookId) continue;
       const target = shelfHovered ? 1 : 0;
       book.lift += (target - book.lift) * Math.min(1, dt * 10);
     }
